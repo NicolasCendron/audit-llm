@@ -1,0 +1,170 @@
+{
+  "duration_api_ms": 544438,
+  "stop_reason": "end_turn",
+  "session_id": "a8ddd3cb-fabf-4d7f-bd02-eda12a1f31e5",
+  "total_cost_usd": 3.7421021999999997,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 43667,
+    "cache_read_input_tokens": 278329,
+    "output_tokens": 16238,
+    "output_tokens_details": {
+      "thinking_tokens": 1066
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 43667,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1144,
+        "cache_read_input_tokens": 65616,
+        "cache_creation_input_tokens": 484,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 484
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 114,
+      "outputTokens": 61399,
+      "cacheReadInputTokens": 3123451,
+      "cacheCreationInputTokens": 351595,
+      "webSearchRequests": 0,
+      "costUSD": 3.7421021999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 26696,
+      "cacheCreationEphemeral5mInputTokens": 307928,
+      "cacheCreationEphemeral1hInputTokens": 43667,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "extra_usage_disabled",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "auditor-seguridad": 1,
+      "auditor-calidad": 1,
+      "validador-hallazgos": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I audited sharelint and the validator confirmed 17 of 19 findings. The security and quality auditors raised 22 issues in total; 3 were duplicates. None is critical or high after validation: 4 are medium, 10 low and 3 info.\n\n| ID | Severity | File:lines | Title |\n|---|---|---|---|\n| F01 | medium | src/sharelint/scanners/ooxml.py:194-208 | Hidden text and tracked changes in UTF-16 Word documents are not detected |\n| F04 | medium | src/sharelint/scanners/detect.py:58-95 | UTF-16 text files with no BOM are marked fully scanned without being inspected; large valid text files can also go unscanned |\n| F08 | medium | src/sharelint/scanners/text.py:31-142 | Card numbers followed by another number (expiry date, CVV) are missed; redaction also deletes the space after a card number |\n| F09 | medium | src/sharelint/extended_attributes.py:61-74 | Any extended attribute (e.g. SELinux, macOS quarantine), or a filesystem without them, blocks the scan |\n| F02 | low | src/sharelint/scanners/ooxml.py:71-78 | The DOCTYPE/ENTITY check does not work on UTF-16 XML |\n| F03 | low | src/sharelint/scanners/path.py:23-73 | Secrets in file names are not detected and appear unmasked in reports |\n| F05 | low | src/sharelint/scanner.py:263-276 | SVG files with embedded base64 images are reported as fully covered |\n| F06 | low | src/sharelint/scanners/ooxml.py:220-230 | Hidden slides are only looked for in the first 4096 bytes |\n| F10 | low | src/sharelint/scanner.py:404-451 | One file bigger than the remaining read budget uses it all up |\n| F11 | low | src/sharelint/packing.py:254-260 | Re-packing a ZIP can fail because entries are sorted by raw name but checked by normalized name |\n| F13 | low | src/sharelint/packing.py:713-823 | Blocked evidence is only written when the receipt path is given explicitly |\n| F15 | low | src/sharelint/cli.py:345-349 | Saving output requires hard links, so it fails on FAT/exFAT drives |\n| F19 | low | src/sharelint/context.py:53-78 | Finding limit is checked before deduplication |\n| F20 | low | src/sharelint/scanners/image.py:18-167 | Compressed PNG chunks are skipped silently |\n| F21 | low | src/sharelint/policy.py:35-47 | Policy hash differs depending on whether max_compression_ratio is an int or a float |\n| F18 | info | src/sharelint/filesystem.py:112-132 | Entries already listed are dropped when the entry limit is hit |\n| F22 | info | src/sharelint/scanner.py:236-242 | The whole PDF is decoded to text before it is cut to the limit |\n\nThe validator rejected two findings:\n- **F07 (unsigned receipts):** a documented design choice.\n- **F16 (off-by-one in the text limit):** a conservative choice rather than a bug.\n\nBoth auditors returned valid JSON on the first try, so no agent was re-run. The run took 414 s.\n\nOutput: `results/skill_out/sharelint__skill__original__r1.json`",
+  "ttft_ms": 1429,
+  "type": "result",
+  "duration_ms": 432536,
+  "uuid": "e5f0db8f-5f1d-4bca-869e-23375401610b",
+  "ttft_stream_ms": 1091,
+  "time_to_request_ms": 65,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 14,
+    "resume_other": 0,
+    "process_user_input": 0,
+    "input_command": 8,
+    "input_hooks": 0,
+    "conversation_append": 0,
+    "transcript_persist": 16,
+    "tool_pool_refresh": 1,
+    "init_message": 5,
+    "init_frame_send": 1,
+    "engine_pickup": 1,
+    "loop_entry": 0,
+    "message_prep": 1,
+    "model_config_wait": 0,
+    "autocompact": 1,
+    "request_announcements": 5,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 6,
+    "message_normalization": 1,
+    "client_creation": 0,
+    "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 6,
+  "time_to_request_cpu_ms": 47,
+  "time_to_request_major_faults": 1936,
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 3,
+    "placement_ms": 0,
+    "render_ms": 2,
+    "after_ms": 1,
+    "other_ms": 0,
+    "tools": 20,
+    "new_schemas": 20
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 1,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 14,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 1,
+    "headers_ms": 0,
+    "cache_break_record_ms": 0,
+    "plans_ms": 1,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 1092,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-20T10:58:12.766Z"
+}

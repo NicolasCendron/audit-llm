@@ -1,0 +1,6 @@
+assets
+projects/*
+!projects/projects.yaml
+!projects/seeds/
+.venv/
+__pycache__/

@@ -1,0 +1,29 @@
+{
+  "run_id": "smart-drink-fridge__static__original__r1",
+  "rep": 1,
+  "project": "smart-drink-fridge",
+  "approach": "static",
+  "variant": "original",
+  "started_at": "2026-12-11T18:49:13+00:00",
+  "finished_at": "2026-12-11T18:49:20+00:00",
+  "wall_time_s": 7.59,
+  "time_by_tool_s": {
+    "bandit": 0.98,
+    "semgrep": 6.58,
+    "ruff": 0.03
+  },
+  "cost_usd": 0.0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "model": null,
+  "tool_versions": {
+    "bandit": "1.9.4",
+    "semgrep": "1.189.0",
+    "ruff": "0.17.7"
+  },
+  "project_commit": "84e27c912725d5c5f49e2b383c8f059adce178b0",
+  "source_dir": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge",
+  "loc": 11924,
+  "notes": "",
+  "n_findings": 73
+}

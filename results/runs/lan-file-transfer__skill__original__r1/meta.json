@@ -1,0 +1,29 @@
+{
+  "run_id": "lan-file-transfer__skill__original__r1",
+  "rep": 1,
+  "project": "lan-file-transfer",
+  "approach": "skill",
+  "variant": "original",
+  "started_at": "2026-12-11T19:12:20+00:00",
+  "finished_at": "2026-12-11T19:16:57+00:00",
+  "wall_time_s": 277.45,
+  "cost_usd": 2.0294402000000002,
+  "tokens_in": 963989,
+  "tokens_out": 38976,
+  "num_turns": 8,
+  "model": "claude-opus-5-5",
+  "permission_denials": 0,
+  "project_commit": "4865e2b52a5517d9060992a81d7d31dd3e2e9069",
+  "source_dir": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer",
+  "loc": 2894,
+  "skill_summary": {
+    "n_raw_security": 10,
+    "n_raw_quality": 15,
+    "n_after_dedup": 20,
+    "n_confirmed": 20,
+    "n_rejected": 0
+  },
+  "notes": "Ids iniciales: F01-F10 de seguridad y F11-F25 de calidad. Deduplicación por mismo fichero y líneas solapadas con margen de 3: F06 y F15 se fusionaron en F12 (F15 abarcaba api.py:398-1366, todo create_app, y lo absorbió el hallazgo de mayor severidad con el que se solapaba); F19 en F04; F20 en F08; F14 en F05. Los hallazgos absorbidos no se listan por separado. Ambos agentes devolvieron JSON válido al primer intento.",
+  "n_findings": 20,
+  "notes_orig": "Initial ids: F01-F10 security, F11-F25 quality. Dedup by same file with lines overlapping within a 3-line margin: F06 and F15 merged into F12 (F15 covered api.py:398-1366, the whole of create_app, and was absorbed by the higher-severity finding it overlapped); F19 into F04; F20 into F08; F14 into F05. Absorbed findings are not listed separately. Both agents returned valid JSON on the first attempt."
+}

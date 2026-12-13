@@ -1,0 +1,28 @@
+{
+  "run_id": "smart-drink-fridge__skill__original__r1",
+  "rep": 1,
+  "project": "smart-drink-fridge",
+  "approach": "skill",
+  "variant": "original",
+  "started_at": "2026-12-11T19:24:39+00:00",
+  "finished_at": "2026-12-11T19:33:17+00:00",
+  "wall_time_s": 518.39,
+  "cost_usd": 5.533558,
+  "tokens_in": 8740065,
+  "tokens_out": 76028,
+  "num_turns": 12,
+  "model": "claude-opus-5-5",
+  "permission_denials": 1,
+  "project_commit": "84e27c912725d5c5f49e2b383c8f059adce178b0",
+  "source_dir": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge",
+  "loc": 11924,
+  "skill_summary": {
+    "n_raw_security": 11,
+    "n_raw_quality": 15,
+    "n_after_dedup": 25,
+    "n_confirmed": 25,
+    "n_rejected": 0
+  },
+  "notes": "Ambos auditores devolvieron JSON válido a la primera. Deduplicación: F23 (routes/locations.py:240-248, low) se fusionó en F20 (routes/locations.py:234-239, medium) porque sus líneas se solapan con el margen de 3 líneas, aunque describen problemas distintos; el validador evaluó ambos aspectos en F20. El validador confirmó todos los hallazgos y rebajó la severidad de varios (F03, F04, F06, F12, F15, F18, F19, F20).",
+  "n_findings": 25
+}

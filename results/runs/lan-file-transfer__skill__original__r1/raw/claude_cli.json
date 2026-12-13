@@ -1,0 +1,170 @@
+{
+  "duration_api_ms": 328352,
+  "stop_reason": "end_turn",
+  "session_id": "d4419623-ba0c-4e10-8011-6281afb8f164",
+  "total_cost_usd": 2.0294402000000002,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 41066,
+    "cache_read_input_tokens": 334116,
+    "output_tokens": 14451,
+    "output_tokens_details": {
+      "thinking_tokens": 2049
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 41066,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1577,
+        "cache_read_input_tokens": 63259,
+        "cache_creation_input_tokens": 240,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 240
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 50,
+      "outputTokens": 38976,
+      "cacheReadInputTokens": 769411,
+      "cacheCreationInputTokens": 194528,
+      "webSearchRequests": 0,
+      "costUSD": 2.0294402000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11805,
+      "cacheCreationEphemeral5mInputTokens": 153462,
+      "cacheCreationEphemeral1hInputTokens": 41066,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "extra_usage_disabled",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "auditor-seguridad": 1,
+      "auditor-calidad": 1,
+      "validador-hallazgos": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "La auditoría ha terminado: los agentes encontraron 25 hallazgos, 10 de seguridad y 15 de calidad. Al quitar duplicados quedaron 20, y el validador los confirmó todos sin rechazar ninguno. Duró unos 253 s.\n\nTabla de hallazgos confirmados (severidad ajustada por el validador):\n\n| ID | Severidad | Fichero:líneas | Título |\n|---|---|---|---|\n| F01 | critical | `lan_transfer/auth.py:127-157` | Cuenta admin con contraseña fija `12345678` que nunca obliga a cambiarse |\n| F02 | high | `lan_transfer/auth.py:322-330` | Las cuentas nuevas reciben la misma contraseña `12345678` y no se obliga a cambiarla |\n| F03 | medium | `lan_transfer/config.py:68-82` | Credenciales y tokens de sesión viajan por HTTP sin cifrar en la LAN |\n| F05 | medium | `lan_transfer/storage.py:305-322` | Las subidas no tienen límite de tamaño ni cuota (se puede llenar el disco) |\n| F11 | medium | `lan_transfer/auth.py:406-434` | `update_user` cambia el estado antes de validar y no deshace los cambios si falla |\n| F12 | medium | `lan_transfer/api.py:1186-1201` | Código bloqueante en handlers async; un anónimo puede pedir un ZIP de todo lo público (DoS) |\n| F04 | low | `lan_transfer/auth.py:565-579` | La sesión no está ligada a la IP y las sesiones caducadas no se borran |\n| F07 | low | `lan_transfer/auth.py:496-506` | Se puede saber qué usuarios existen por el tiempo de respuesta |\n| F08 | low | `lan_transfer/auth.py:522-547` | El bloqueo por intentos fallidos solo cuenta por IP y su estado crece sin límite |\n| F13 | low | `lan_transfer/auth.py:375-387` | La creación por lotes calcula hasta 200 PBKDF2 con el lock tomado |\n| F16 | low | `lan_transfer/storage.py:387-393` | Un error al limpiar una subida fallida tapa el error original |\n| F17 | low | `lan_transfer/api.py:1107-1111` | Carrera entre `exists()` y `stat()` en la descarga: da 500 en vez de 404 |\n| F18 | low | `lan_transfer/api.py:1220-1231` | La auditoría del ZIP cuenta también los ficheros que se saltaron |\n| F21 | low | `lan_transfer/storage.py:157-168` | Las escrituras \"atómicas\" del manifest y la configuración no hacen `fsync` |\n| F22 | low | `lan_transfer/storage.py:330-345` | `mtime_set_success` puede marcar éxito aunque el último paso falle |\n| F23 | low | `lan_transfer/audit.py:105-115` | El log de auditoría no rota y `recent()` lee el fichero entero cada vez |\n| F09 | info | `lan_transfer/api.py:771` | La respuesta de creación de usuarios devuelve la contraseña por defecto |\n| F10 | info | `lan_transfer/api.py:453` | `/api/status` muestra la ruta absoluta de almacenamiento |\n| F24 | info | `lan_transfer/api.py:580-618` | El endpoint de setup nunca se ejecuta y `admin_status` escribe a mano valores que ya son constantes |\n| F25 | info | `lan_transfer/api.py:1006-1007` | Se usa la constante de rol como nombre de usuario por defecto |\n\n**Duplicados:** apliqué la regla del margen de 3 líneas tal cual. El hallazgo F15 cubría todo `create_app` (`api.py:398-1366`), así que solapaba con casi todo `api.py`. Para no juntarlo todo en uno, cada hallazgo solo se fusionó con el de mayor severidad con el que solapaba: F15 y F06 entraron en F12. Además, F19 entró en F04, F20 en F08 y F14 en F05. Está explicado en `notes`.\n\n**Salida:** `results/skill_out/lan-file-transfer__skill__original__r1.json`",
+  "ttft_ms": 1998,
+  "type": "result",
+  "duration_ms": 275891,
+  "uuid": "03802239-b9e6-48e3-a94e-a60554e488c8",
+  "ttft_stream_ms": 810,
+  "time_to_request_ms": 74,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 16,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_command": 8,
+    "input_hooks": 0,
+    "conversation_append": 0,
+    "transcript_persist": 18,
+    "tool_pool_refresh": 1,
+    "init_message": 6,
+    "init_frame_send": 2,
+    "engine_pickup": 1,
+    "loop_entry": 0,
+    "message_prep": 1,
+    "model_config_wait": 0,
+    "autocompact": 1,
+    "request_announcements": 6,
+    "query_setup": 1,
+    "model_gates": 0,
+    "tool_schema_build": 6,
+    "message_normalization": 1,
+    "client_creation": 0,
+    "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 15,
+  "time_to_request_cpu_ms": 109,
+  "time_to_request_major_faults": 2022,
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 4,
+    "placement_ms": 0,
+    "render_ms": 2,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 20,
+    "new_schemas": 20
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "messages": 14,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 1,
+    "cache_break_record_ms": 0,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 1,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 810,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-20T10:58:12.766Z"
+}

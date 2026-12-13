@@ -1,0 +1,5 @@
+bandit==1.9.4
+ruff==0.17.7
+semgrep==1.189.0
+pyyaml
+matplotlib==3.11.2

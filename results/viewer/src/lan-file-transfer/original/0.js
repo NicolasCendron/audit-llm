@@ -1,0 +1,1 @@
+window.__srcLoaded(["lan-file-transfer", "original", "lan_transfer/__init__.py", "\n\n\n\"\"\"LAN File Transfer package.\"\"\"\n\n__version__ = \"1.0.0\"\n__author__ = \"HaoXiang Huang\"\n__email__ = \"Rays688888@Gmail.com\"\n__homepage__ = \"https://nextweb4.github.io/\"\n__github__ = \"https://github.com/NextWeb4\"\n"]);

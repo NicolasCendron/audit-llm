@@ -1,0 +1,100 @@
+# Proyectos auditados. Los clones están en projects/ (gitignored) y son reproducibles con este fichero.
+# "scope" = lo que se audita (lo que la skill copia al workspace aislado). Rutas relativas a la raíz del repo clonado.
+
+projects:
+  - name: lan-file-transfer
+    repo: https://github.com/NextWeb4/lan-file-transfer
+    commit: 4865e2b52a5517d9060992a81d7d31dd3e2e9069   # 2026-07-22
+    license: MIT
+    type: API web (FastAPI) + escritorio
+    github:   # datos públicos de la API de GitHub, consultados el 2026-12-11
+      author: "NextWeb4"
+      author_url: "https://github.com/NextWeb4"
+      description: "Local LAN file transfer desktop app with user/group permissions and audit logs."
+      created: "2026-07-12"
+      pushed: "2026-07-22"
+      commit_date: "2026-07-22"
+      commit_msg: "docs: refresh multilingual project guides and contact"
+      stars: 241
+      forks: 15
+      open_issues: 0
+      contributors: 1
+      language: "Python"
+      topics: "access-control, audit-log, desktop-app, fastapi, file-transfer, lan, tkinter, windows"
+    summary: |
+      Servidor para compartir ficheros en una red local (Wi-Fi/LAN), pensado para Windows. Una ventana
+      Tkinter arranca un backend FastAPI (uvicorn) y muestra las URL y un código QR; desde el móvil, la
+      tableta o el PC se suben, listan, descargan y comprimen en ZIP ficheros con un cliente web en
+      HTML/JS.
+      Tiene roles (invitado, usuario, administrador), grupos y visibilidad pública, cuentas con
+      contraseña, sesiones y un log de auditoría. Escucha por defecto en 0.0.0.0.
+      Superficie relevante para la auditoría: autenticación y sesiones, autorización por rol y grupo,
+      subida y descarga de ficheros (rutas, tamaños) y la exposición en la red local.
+    audited: "Paquete lan_transfer/: backend FastAPI, almacenamiento, autenticación, auditoría y el cliente web estático."
+    scope:
+      - lan_transfer/
+
+  - name: sharelint
+    repo: https://github.com/jasonzhang06-source/sharelint
+    commit: c456266f3688ace6d9579b1ffa2da0b5c44f8431   # 2026-10-02
+    license: MIT
+    type: CLI / librería de análisis de ficheros y archivos comprimidos
+    github:   # datos públicos de la API de GitHub, consultados el 2026-12-11
+      author: "jasonzhang06-source"
+      author_url: "https://github.com/jasonzhang06-source"
+      description: "Local privacy preflight for files, folders, and archives—catch secrets, PII, metadata, and hidden document content before sharing."
+      created: "2026-08-24"
+      pushed: "2026-11-01"
+      commit_date: "2026-10-02"
+      commit_msg: "release: promote ShareLint 3.0 to main"
+      stars: 391
+      forks: 32
+      open_issues: 6
+      contributors: 1
+      language: "Python"
+      topics: "cli, data-loss-prevention, document-security, local-first, pii-detection, privacy, secret-scanning, security-tools"
+    summary: |
+      Herramienta de línea de comandos y librería Python para revisar la privacidad antes de compartir:
+      analiza en local ficheros, carpetas y archivos comprimidos anidados (ZIP, documentos Office, PDF,
+      imágenes) y detecta secretos (claves, tokens), datos personales, notas del orador, hojas o
+      diapositivas ocultas, control de cambios y metadatos de ubicación (EXIF/GPS).
+      Es "fail-closed": si no puede analizar algo, lo marca como no cubierto. Puede empaquetar lo
+      revisado y emitir un recibo con hashes. Sin dependencias de terceros.
+      Superficie relevante para la auditoría: parseo de formatos no confiables (XML, ZIP, PDF, imágenes),
+      límites de recursos, codificaciones y la fiabilidad de sus propias detecciones (falsos negativos).
+    audited: "Paquete src/sharelint/: CLI, escáneres por formato, detectores, empaquetado y recibos."
+    scope:
+      - src/sharelint/
+
+  - name: smart-drink-fridge
+    repo: https://github.com/DerRobin99/smart-drink-fridge
+    commit: 84e27c912725d5c5f49e2b383c8f059adce178b0   # 2026-12-09
+    license: MIT
+    type: App web (Flask + SQLite)
+    github:   # datos públicos de la API de GitHub, consultados el 2026-12-11
+      author: "DerRobin99"
+      author_url: "https://github.com/DerRobin99"
+      description: "Self-hosted drink inventory for Raspberry Pi and Docker, with barcode scanning, statistics, Home Assistant, and a native iPhone and Apple Watch app."
+      created: "2026-07-22"
+      pushed: "2026-12-09"
+      commit_date: "2026-12-09"
+      commit_msg: "Release Smart Drink Fridge v1.13.1"
+      stars: 21
+      forks: 2
+      open_issues: 0
+      contributors: 3
+      language: "Python"
+      topics: "flask, sqlite, raspberry-pi, barcode-scanner, home-assistant, self-hosted, docker, ios"
+    summary: |
+      Inventario de bebidas autoalojado para Raspberry Pi y Docker: al sacar una botella o lata se escanea
+      su código de barras y se actualizan el stock, el historial, las estadísticas y la lista de la compra.
+      App web Flask con SQLite y varias neveras, ubicaciones y escáneres remotos (cámara, lector USB,
+      NFC, pantalla Nextion). Cuentas opcionales con PIN o contraseña, e integraciones con Home Assistant,
+      Pushover y Tailscale. Tiene apps nativas para iPhone y Apple Watch que se conectan al servidor.
+      Superficie relevante para la auditoría: autenticación opcional y autorización de rutas web y de la
+      API de escáneres, consultas SQL, integraciones salientes y la lógica de stock y concurrencia.
+    audited: "Los .py de la raíz (app, escáneres, hardware) más routes/ (vistas y API Flask) y utils/ (BD, autenticación, notificaciones)."
+    scope:
+      - "*.py"        # solo los .py de la raíz
+      - routes/
+      - utils/

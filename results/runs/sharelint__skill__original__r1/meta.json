@@ -1,0 +1,29 @@
+{
+  "run_id": "sharelint__skill__original__r1",
+  "rep": 1,
+  "project": "sharelint",
+  "approach": "skill",
+  "variant": "original",
+  "started_at": "2026-12-11T19:17:24+00:00",
+  "finished_at": "2026-12-11T19:24:39+00:00",
+  "wall_time_s": 434.39,
+  "cost_usd": 3.7421021999999997,
+  "tokens_in": 3475160,
+  "tokens_out": 61399,
+  "num_turns": 9,
+  "model": "claude-opus-5-5",
+  "permission_denials": 0,
+  "project_commit": "c456266f3688ace6d9579b1ffa2da0b5c44f8431",
+  "source_dir": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint",
+  "loc": 7190,
+  "skill_summary": {
+    "n_raw_security": 7,
+    "n_raw_quality": 15,
+    "n_after_dedup": 19,
+    "n_confirmed": 17,
+    "n_rejected": 2
+  },
+  "notes": "IDs F01-F07 seguridad, F08-F22 calidad. Duplicados absorbidos: F12->F04 (detect.py, misma severidad, se conserva el primero), F14->F13 (packing.py), F17->F08 (text.py). Ambos auditores devolvieron JSON válido.",
+  "n_findings": 19,
+  "notes_orig": "IDs F01-F07 seguridad, F08-F22 calidad. Duplicados absorbidos: F12->F04 (detect.py, misma severidad, se conserva el primero), F14->F13 (packing.py), F17->F08 (text.py). Ambos auditores devolvieron JSON válido."
+}
