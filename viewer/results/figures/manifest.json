@@ -24,8 +24,9 @@
     "smart-drink-fridge/comparacion.png"
   ],
   "global": [
-    "global/seguridad_por_proyecto.png",
+    "global/cobertura_sembrada_total.png",
     "global/cobertura_sembrada.png",
+    "global/seguridad_por_proyecto.png",
     "global/tiempo_coste.png"
   ]
 }

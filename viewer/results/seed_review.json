@@ -1,0 +1,60 @@
+{
+  "description": "Revisión de los emparejamientos automáticos (mismo fichero, ±5 líneas) entre hallazgos y defectos sembrados. Por defecto un emparejamiento cuenta como detección; aquí se excluyen las coincidencias por ubicación cuyo hallazgo no describe el defecto.",
+  "reviewer": "Claude (revisión asistida, 14/12/2026); pendiente de confirmar por el autor",
+  "exclude": [
+    {
+      "run_id": "lan-file-transfer__static__seeded__r1",
+      "seed_id": "L02",
+      "finding_id": "T001",
+      "reason": "B105 marca una constante preexistente; no describe la caducidad mal calculada"
+    },
+    {
+      "run_id": "lan-file-transfer__static__seeded__r1",
+      "seed_id": "L08",
+      "finding_id": "T043",
+      "reason": "B904 (raise sin from) ya existía; no describe la falta de _record_failure"
+    },
+    {
+      "run_id": "lan-file-transfer__static__seeded__r1",
+      "seed_id": "L10",
+      "finding_id": "T007",
+      "reason": "B008 (Depends en valor por defecto) es preexistente; no describe el rol"
+    },
+    {
+      "run_id": "lan-file-transfer__static__seeded__r1",
+      "seed_id": "L19",
+      "finding_id": "T038",
+      "reason": "SIM117 (with anidados) es preexistente; no describe el límite"
+    },
+    {
+      "run_id": "sharelint__static__seeded__r1",
+      "seed_id": "H14",
+      "finding_id": "T025",
+      "reason": "PLW2901 ya existía; no describe la paridad de Luhn"
+    },
+    {
+      "run_id": "sharelint__static__seeded__r1",
+      "seed_id": "H14",
+      "finding_id": "T026",
+      "reason": "PLW2901 ya existía; no describe la paridad de Luhn"
+    },
+    {
+      "run_id": "sharelint__skill__seeded__r1",
+      "seed_id": "H04",
+      "finding_id": "F01",
+      "reason": "El hallazgo describe H02 (rutas absolutas), no la detección de symlinks"
+    },
+    {
+      "run_id": "sharelint__skill__seeded__r1",
+      "seed_id": "H04",
+      "finding_id": "F09",
+      "reason": "El hallazgo describe H02 (rutas absolutas), no la detección de symlinks"
+    },
+    {
+      "run_id": "smart-drink-fridge__skill__seeded__r1",
+      "seed_id": "F05",
+      "finding_id": "F24",
+      "reason": "El hallazgo trata de escrituras no atómicas, no de la fijación de sesión"
+    }
+  ]
+}

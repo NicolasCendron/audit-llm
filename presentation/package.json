@@ -1,0 +1,16 @@
+{
+  "name": "audit-llm-presentation",
+  "version": "1.0.0",
+  "description": "Genera audit-llm.pptx a partir de viewer/results/index.json",
+  "scripts": {
+    "build": "node build_deck.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  },
+  "private": true
+}

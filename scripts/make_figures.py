@@ -23,6 +23,7 @@ from common import RESULTS  # noqa: E402
 FIG = RESULTS / "figures"
 # Paleta validada (dataviz skill, slots 1-2): color fijo por enfoque, nunca por rango.
 C = {"static": "#257de0", "skill": "#f47230", "both": "#6a4ce2"}
+SKILL_PRE = "#f9b48f"  # skill antes del validador (mismo tono, más claro)
 NAME = {"static": "Herramienta", "skill": "Skill IA"}
 SEV = ["critical", "high", "medium", "low", "info"]
 SEV_ES = {"critical": "crítica", "high": "alta", "medium": "media", "low": "baja", "info": "info"}
@@ -191,19 +192,21 @@ def fig_sembrado(p, runs, out, made):
     fig, ax = new()
     for j, r in enumerate(seeded):
         det = r["metrics"]["seeded"]["detected"]
+        lost = set(r["metrics"]["seeded"].get("lost_after_agents") or [])
         for i, s in enumerate(seeds):
             hit = det.get(s["id"])
-            ax.scatter(j, i, s=900, marker="s", color=C[r["meta"]["approach"]] if hit else "#efefef",
-                       edgecolor="white", linewidth=2)
-            ax.text(j, i, "✓" if hit else "✗", ha="center", va="center", fontsize=15,
-                    color="white" if hit else "#999999", fontweight="bold")
+            color = C[r["meta"]["approach"]] if hit else (SKILL_PRE if s["id"] in lost else "#efefef")
+            ax.scatter(j, i, s=520, marker="s", color=color, edgecolor="white", linewidth=2)
+            ax.text(j, i, "✓" if hit else ("R" if s["id"] in lost else "✗"), ha="center", va="center", fontsize=15,
+                    color="white" if hit or s["id"] in lost else "#999999", fontweight="bold")
     ax.set_xticks(range(len(seeded)), [f"{NAME[r['meta']['approach']]}\n{r['metrics']['seeded']['recall']:.0%}" for r in seeded])
-    ax.set_yticks(range(len(seeds)), [f"{s['id']} · {s['type']}" + ("  (estático)" if s.get("expected_static") else "") for s in seeds], fontsize=13)
+    ax.set_yticks(range(len(seeds)), [f"{s['id']} · {'seg' if s['kind'] == 'security' else 'cal'} · {(s.get('title') or s['type'])[:42]}"
+                                      + ("  (control)" if s.get("control") else "") for s in seeds], fontsize=11)
     ax.set_xlim(-0.6, len(seeded) - 0.4)
     ax.invert_yaxis()
     ax.grid(False)
     ax.set_title(f"{p['name']}: defectos sembrados detectados")
-    subtitle(fig, "✓ = algún hallazgo en el mismo fichero con líneas a ≤5 del defecto. Debajo de cada enfoque, su cobertura.")
+    subtitle(fig, "✓ = hallazgo que describe el defecto (mismo fichero, ±5 líneas, revisado). R = lo encontró un agente pero no llegó al informe final (fusión de duplicados o validador).")
     save(fig, out / "sembrado.png", made)
 
 
@@ -280,41 +283,82 @@ def fig_global_seguridad(projects, out, made):
 
 
 def fig_global_sembrado(projects, out, made):
+    """Cobertura sembrada por proyecto, separada en seguridad y calidad, con recuentos k/n (también el 0)."""
     rows = []
     for p in projects:
         for a in ("static", "skill"):
             r = pick(p["runs"], a, "seeded")
             if r and r["metrics"].get("seeded"):
-                s = r["metrics"]["seeded"]
-                rows.append((p["name"], a, s.get("recall_static_visible"), s.get("recall_semantic")))
+                det = r["metrics"]["seeded"]["detected"]
+                for kind in ("security", "quality"):
+                    ids = [s["id"] for s in p["seeds"] if s["kind"] == kind]
+                    rows.append((p["name"], a, kind, sum(det[i] for i in ids), len(ids)))
     if not rows:
         return
     fig, axes = new(1, 2, sharey=True)
     names = list(dict.fromkeys(r[0] for r in rows))
     present = [a for a in ("static", "skill") if any(r[1] == a for r in rows)]
     h = 0.8 / len(present)
-    for ax, idx, title in ((axes[0], 2, "Defectos visibles para herramientas"), (axes[1], 3, "Defectos semánticos")):
+    for ax, kind, title in ((axes[0], "security", "Seguridad"), (axes[1], "quality", "Calidad")):
         for i, a in enumerate(present):
-            vals = [next(((r[idx] or 0) * 100 for r in rows if r[0] == n and r[1] == a), 0) for n in names]
-            bars = ax.barh([k + (i - (len(present) - 1) / 2) * h for k in range(len(names))], vals,
-                           height=h * 0.92, color=C[a], label=NAME[a])
-            label_bars(ax, bars, "{:.0f}%")
+            vals = [next((r for r in rows if r[0] == n and r[1] == a and r[2] == kind), None) for n in names]
+            ys = [k + (i - (len(present) - 1) / 2) * h for k in range(len(names))]
+            ax.barh(ys, [(v[3] / v[4] * 100) if v else 0 for v in vals], height=h * 0.92, color=C[a], label=NAME[a])
+            for y, v in zip(ys, vals):
+                if v:
+                    ax.text(v[3] / v[4] * 100, y, f" {v[3]}/{v[4]}", va="center", color=TEXT, fontsize=13)
         ax.set_xlim(0, 115)
         ax.set_yticks(range(len(names)), names)
         ax.invert_yaxis()
         ax.grid(axis="y", visible=False)
+        ax.set_xlabel("% de defectos sembrados detectados")
         ax.set_title(title, fontsize=17)
     if len(present) > 1:
         fig.legend(*axes[0].get_legend_handles_labels(), loc="upper right", ncol=2)
     fig.suptitle("Cobertura sobre defectos sembrados", x=0.012, ha="left", fontsize=22, fontweight="bold")
+    subtitle(fig, "Detectado = hallazgo final (en la skill, confirmado por el validador) que describe el defecto: mismo fichero, ±5 líneas, revisado.")
     save(fig, out / "cobertura_sembrada.png", made)
+
+
+def fig_global_sembrado_total(projects, out, made):
+    """Total de los 3 proyectos: herramienta, skill antes del validador y skill final."""
+    tot = {"static": [0, 0], "pre": [0, 0], "skill": [0, 0]}
+    for p in projects:
+        for a in ("static", "skill"):
+            r = pick(p["runs"], a, "seeded")
+            if not (r and r["metrics"].get("seeded")):
+                continue
+            s = r["metrics"]["seeded"]
+            n = len(s["detected"])
+            tot[a][0] += sum(s["detected"].values()); tot[a][1] += n
+            if a == "skill":
+                tot["pre"][0] += round(s["recall_before_validation"] * n); tot["pre"][1] += n
+    if not tot["static"][1] and not tot["skill"][1]:
+        return
+    items = [("Herramienta\n(Bandit + Semgrep + Ruff)", tot["static"], C["static"]),
+             ("Skill IA: agentes\n(antes del validador)", tot["pre"], SKILL_PRE),
+             ("Skill IA: resultado final\n(tras el validador)", tot["skill"], C["skill"])]
+    items = [it for it in items if it[1][1]]
+    fig, ax = new()
+    ys = range(len(items))
+    ax.barh(ys, [k / n * 100 for _, (k, n), _ in items], color=[c for *_, c in items], height=0.6)
+    for y, (_, (k, n), _) in zip(ys, items):
+        ax.text(k / n * 100, y, f"  {k}/{n}  ({k / n:.0%})", va="center", color=TEXT, fontsize=16)
+    ax.set_yticks(list(ys), [it[0] for it in items])
+    ax.set_xlim(0, 115)
+    ax.invert_yaxis()
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("% de defectos sembrados detectados (3 proyectos)")
+    ax.set_title("Defectos sembrados detectados en total")
+    subtitle(fig, "60 defectos (20 por proyecto; 41 de seguridad y 19 de calidad). Una ejecución por enfoque y proyecto.")
+    save(fig, out / "cobertura_sembrada_total.png", made)
 
 
 def fig_global_precision(projects, out, made):
     rows = []
     for p in projects:
         for a in ("static", "skill"):
-            r = pick(p["runs"], a, main_variant(p["runs"]))
+            r = pick(p["runs"], a, "original")  # el etiquetado a ciegas es de la variante original
             if r and r["metrics"]["labels"]["precision"] is not None:
                 rows.append((p["name"], a, r["metrics"]["labels"]["precision"]))
     if not rows:
@@ -353,7 +397,8 @@ def main():
         manifest[p["name"]] = made
     made = []
     print("global")
-    for fn in (fig_global_seguridad, fig_global_sembrado, fig_global_precision, fig_global_tiempo_coste):
+    for fn in (fig_global_sembrado_total, fig_global_sembrado, fig_global_seguridad, fig_global_precision,
+               fig_global_tiempo_coste):
         fn(index["projects"], FIG / "global", made)
     manifest["global"] = made
     (FIG / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

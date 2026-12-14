@@ -73,19 +73,47 @@ def load_seeds(project: str) -> list[dict]:
 
 
 def load_labels() -> dict[str, str]:
-    p = RESULTS / "labels" / "labels.csv"
+    """Etiquetas TP / FP / DUDOSO (= UNCLEAR). Se leen de labels.csv o, si no existe, de la propia
+    blind_sheet.csv rellenada a mano."""
+    d = RESULTS / "labels"
+    p = d / "labels.csv" if (d / "labels.csv").exists() else d / "blind_sheet.csv"
     if not p.exists():
         return {}
-    with p.open(encoding="utf-8") as fh:
-        return {r["cluster_id"]: r["label"].strip().upper() for r in csv.DictReader(fh) if r.get("label")}
+    alias = {"DUDOSO": "UNCLEAR", "?": "UNCLEAR", "VP": "TP", "FALSO": "FP"}
+    text = p.read_text(encoding="utf-8-sig")
+    header = text.split("\n", 1)[0]
+    rows = list(csv.DictReader(text.splitlines(), delimiter=";" if header.count(";") > header.count(",") else ","))
+    out = {}
+    for r in rows:
+        lab = (r.get("label") or "").strip().upper()
+        if lab:
+            out[r["cluster_id"]] = alias.get(lab, lab)
+    return out
 
 
 # ---------------------------------------------------------------- clusters
+def load_seed_review() -> set[tuple[str, str, str]]:
+    """Emparejamientos excluidos tras la revisión manual (results/seed_review.json)."""
+    p = RESULTS / "seed_review.json"
+    if not p.exists():
+        return set()
+    doc = json.loads(p.read_text(encoding="utf-8"))
+    return {(e["run_id"], e["seed_id"], e["finding_id"]) for e in doc.get("exclude", [])}
+
+
+SEED_EXCLUDE: set[tuple[str, str, str]] = set()
+
+
+def matches(run_id: str, f: dict, s: dict) -> bool:
+    """El hallazgo f detecta el defecto s: cerca (±5) y no excluido en la revisión."""
+    return near(f, s) and (run_id, s["id"], f["id"]) not in SEED_EXCLUDE
+
+
 def build_clusters(project: str, variant: str, runs: list[dict], seeds: list[dict]) -> list[dict]:
     items = []
     for r in runs:
         for f in effective(r):
-            if variant == "seeded" and any(near(f, s) for s in seeds):
+            if variant == "seeded" and any(matches(r["meta"]["run_id"], f, s) for s in seeds):
                 continue  # los sembrados se evalúan aparte
             items.append((r["meta"]["approach"], r["meta"]["run_id"], f))
     items.sort(key=lambda x: (x[2]["file"], x[2]["category"], x[2]["line_start"]))
@@ -126,16 +154,24 @@ def run_metrics(run: dict, seeds: list[dict], cl_of: dict, labels: dict) -> dict
             "rejected": sum(f.get("verdict") == "rejected" for f in allf),
         }
     if meta["variant"] == "seeded" and seeds:
-        det = {s["id"]: any(near(f, s) for f in eff) for s in seeds}
+        rid = meta["run_id"]
+        hit = {s["id"]: [f["id"] for f in eff if matches(rid, f, s)] for s in seeds}
+        det = {k: bool(v) for k, v in hit.items()}
         m["seeded"] = {
             "detected": det,
+            "detected_by": hit,
+            "n_detected": sum(det.values()),
+            "n_seeds": len(seeds),
             "recall": sum(det.values()) / len(seeds),
+            "recall_security": _ratio([det[s["id"]] for s in seeds if s["kind"] == "security"]),
+            "recall_quality": _ratio([det[s["id"]] for s in seeds if s["kind"] == "quality"]),
             "recall_static_visible": _ratio([det[s["id"]] for s in seeds if s.get("expected_static")]),
             "recall_semantic": _ratio([det[s["id"]] for s in seeds if not s.get("expected_static")]),
         }
         if meta["approach"] == "skill":
-            m["seeded"]["recall_before_validation"] = sum(
-                any(near(f, s) for f in run["findings"]) for s in seeds) / len(seeds)
+            before = {s["id"]: any(matches(rid, f, s) for f in run["findings"]) for s in seeds}
+            m["seeded"]["recall_before_validation"] = sum(before.values()) / len(seeds)
+            m["seeded"]["lost_after_agents"] = [k for k in before if before[k] and not det[k]]
     lab = [labels.get(cl_of.get((meta["run_id"], f["id"]))) for f in eff]
     tp, fp = lab.count("TP"), lab.count("FP")
     m["labels"] = {"tp": tp, "fp": fp, "unclear": lab.count("UNCLEAR"),
@@ -153,6 +189,8 @@ def labeling_sheet(clusters_by_key: dict, findings_index: dict) -> None:
     rows, keys = [], []
     rng = random.Random(42)
     for (project, variant), clusters in clusters_by_key.items():
+        if variant != "original":
+            continue  # hallazgos reales: se etiqueta la variante original (sin ruido del sembrado)
         sec = [c for c in clusters if c["category"] == "security"]
         qua = [c for c in clusters if c["category"] == "quality"]
         chosen = sec + rng.sample(qua, min(20, len(qua)))
@@ -180,6 +218,7 @@ def main() -> None:
     ap.add_argument("--labeling-sheet", action="store_true")
     args = ap.parse_args()
 
+    SEED_EXCLUDE.update(load_seed_review())
     runs, labels = load_runs(), load_labels()
     findings_index = {(r["meta"]["run_id"], f["id"]): f for r in runs for f in r["findings"]}
     projects_out, clusters_by_key = [], {}
