@@ -1,0 +1,29 @@
+{
+  "run_id": "lan-file-transfer__static__seeded__r1",
+  "rep": 1,
+  "project": "lan-file-transfer",
+  "approach": "static",
+  "variant": "seeded",
+  "started_at": "2026-12-14T00:38:07+00:00",
+  "finished_at": "2026-12-14T00:38:18+00:00",
+  "wall_time_s": 11.48,
+  "time_by_tool_s": {
+    "bandit": 1.05,
+    "semgrep": 10.39,
+    "ruff": 0.04
+  },
+  "cost_usd": 0.0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "model": null,
+  "tool_versions": {
+    "bandit": "1.9.4",
+    "semgrep": "1.189.0",
+    "ruff": "0.17.7"
+  },
+  "project_commit": "4865e2b52a5517d9060992a81d7d31dd3e2e9069",
+  "source_dir": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2",
+  "loc": 2892,
+  "notes": "",
+  "n_findings": 49
+}

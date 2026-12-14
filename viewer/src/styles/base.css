@@ -1,0 +1,67 @@
+/* Estructura de la página y componentes comunes. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+select, input, button { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
+button { cursor: pointer; }
+
+/* ---- cabecera y pestañas ---- */
+.app-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.app-header h1 { font-size: 16px; margin: 0; font-weight: 650; }
+.app-header .meta { color: var(--text-2); font-size: 13px; }
+.app-header .meta a { color: inherit; }
+.project-select { font-weight: 600; font-size: 15px; }
+.app-tabs { display: flex; gap: 4px; padding: 0 24px; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; }
+.app-tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 10px 12px; background: none; color: var(--text-2); white-space: nowrap; }
+.app-tabs button.active { color: var(--text); border-bottom-color: var(--text); font-weight: 600; }
+.app-main { padding: 20px 24px 48px; max-width: 1400px; margin: 0 auto; }
+
+/* ---- selector segmentado (variante) ---- */
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg label { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; font-size: 13px; cursor: pointer; color: var(--text-2); }
+.seg label + label { border-left: 1px solid var(--border); }
+.seg input { accent-color: var(--text); margin: 0; }
+.seg label.on { background: var(--surface-2); color: var(--text); font-weight: 600; }
+.seg label.off { opacity: .55; }
+
+/* ---- bloques comunes ---- */
+.empty { color: var(--text-2); padding: 24px; background: var(--surface); border: 1px dashed var(--border); border-radius: 8px; }
+.note { color: var(--text-2); font-size: 12.5px; margin: 8px 0 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; border-top: 4px solid var(--c, var(--border)); }
+.card h3 { margin: 0 0 2px; font-size: 15px; }
+.card .sub { color: var(--text-2); font-size: 12px; margin-bottom: 12px; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.kpi .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kpi .l { color: var(--text-2); font-size: 12px; }
+.bar { display: flex; height: 10px; border-radius: 3px; overflow: hidden; gap: 2px; margin: 10px 0 4px; background: var(--surface-2); }
+.bar > span { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-2); }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.chip { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 12px; background: var(--surface-2); color: var(--text-2); white-space: nowrap; }
+.chip.static { background: color-mix(in srgb, var(--static) 16%, transparent); color: var(--text); }
+.chip.skill { background: color-mix(in srgb, var(--skill) 18%, transparent); color: var(--text); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.toolbar label { color: var(--text-2); font-size: 12px; }
+.ok { color: var(--good); font-weight: 600; }
+.ko { color: var(--bad); font-weight: 600; }
+.mono { font-family: var(--mono); font-size: 12.5px; }
+.sev { display: inline-flex; align-items: center; gap: 6px; }
+.sev i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+pre { font-family: var(--mono); font-size: 12px; background: var(--surface); border: 1px solid var(--border); padding: 8px; border-radius: 6px; white-space: pre-wrap; margin: 6px 0 0; }
+
+/* ---- tablas ---- */
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 12px; color: var(--text-2); font-weight: 600; background: var(--surface-2); position: sticky; top: 0; }
+td.mono { font-family: var(--mono); font-size: 12.5px; }
+
+@media (max-width: 760px) {
+  .app-header, .app-tabs, .app-main { padding-left: 16px; padding-right: 16px; }
+  .hide-sm { display: none; }
+}
+
+/* filas clicables de la tabla de hallazgos */
+tbody tr.f { cursor: pointer; }
+tbody tr.f:hover { background: var(--surface-2); }
+tr.detail td { background: var(--surface-2); }

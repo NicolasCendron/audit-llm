@@ -1,0 +1,43 @@
+{
+  "run_id": "smart-drink-fridge__skill__seeded__r1",
+  "rep": 1,
+  "project": "smart-drink-fridge",
+  "approach": "skill",
+  "variant": "seeded",
+  "started_at": "2026-12-14T00:49:41+00:00",
+  "finished_at": "2026-12-14T00:55:33+00:00",
+  "wall_time_s": 352.23,
+  "cost_usd": 3.4286316,
+  "tokens_in": 3506364,
+  "tokens_out": 53964,
+  "num_turns": 6,
+  "model": "claude-opus-5-5",
+  "permission_denials": 0,
+  "project_commit": "84e27c912725d5c5f49e2b383c8f059adce178b0",
+  "source_dir": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2",
+  "loc": 11915,
+  "isolation": {
+    "cwd": "sandbox vacío en %TEMP%/auditllm_run",
+    "flags": [
+      "--restricted",
+      "--strict-mcp-config",
+      "--permission-prompts none",
+      "--settings {autoMemoryEnabled:false}",
+      "--agents <.claude/agents>",
+      "--tools Read,Grep,Glob,Write,Agent",
+      "--allowedTools Read,Grep,Glob,Write,Agent",
+      "--disallowedTools WebFetch,WebSearch",
+      "--add-dir %TEMP%/auditllm_ws"
+    ],
+    "workspace": "solo la variante auditada (auditllm_ws vaciado antes)"
+  },
+  "skill_summary": {
+    "n_raw_security": 11,
+    "n_raw_quality": 14,
+    "n_after_dedup": 24,
+    "n_confirmed": 23,
+    "n_rejected": 1
+  },
+  "notes": "ORIGEN y WS eran la misma carpeta, ya preparada: en el paso 1 solo se hicieron las comprobaciones (44 ficheros .py presentes). F22 (auditor-calidad, re.match sin anclar en routes/api.py:39-40) se fusionó con F10 por ser el mismo fichero y las mismas líneas. Ambos tenían severidad low y se conservó el primero. Las dos respuestas de los auditores fueron JSON válido a la primera. La sesión no tenía reloj ni shell: started_at se ha tomado del sello de tiempo de la carpeta de ejecución (20261214-014940), y finished_at y wall_time_s se han estimado a partir de la duración de los subagentes, así que son aproximados.",
+  "n_findings": 24
+}

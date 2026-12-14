@@ -1,0 +1,29 @@
+{
+  "run_id": "sharelint__static__seeded__r1",
+  "rep": 1,
+  "project": "sharelint",
+  "approach": "static",
+  "variant": "seeded",
+  "started_at": "2026-12-14T00:38:21+00:00",
+  "finished_at": "2026-12-14T00:38:28+00:00",
+  "wall_time_s": 6.95,
+  "time_by_tool_s": {
+    "bandit": 0.74,
+    "semgrep": 6.18,
+    "ruff": 0.03
+  },
+  "cost_usd": 0.0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "model": null,
+  "tool_versions": {
+    "bandit": "1.9.4",
+    "semgrep": "1.189.0",
+    "ruff": "0.17.7"
+  },
+  "project_commit": "c456266f3688ace6d9579b1ffa2da0b5c44f8431",
+  "source_dir": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2",
+  "loc": 7190,
+  "notes": "",
+  "n_findings": 28
+}

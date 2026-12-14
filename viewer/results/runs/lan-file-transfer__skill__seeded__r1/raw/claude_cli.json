@@ -1,0 +1,199 @@
+{
+  "duration_api_ms": 321311,
+  "stop_reason": "end_turn",
+  "session_id": "60a589aa-3e6b-4064-a6d7-94486942284a",
+  "total_cost_usd": 1.9028026999999996,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 39254,
+    "cache_read_input_tokens": 75951,
+    "output_tokens": 16104,
+    "output_tokens_details": {
+      "thinking_tokens": 1464
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 39254,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1509,
+        "cache_read_input_tokens": 30277,
+        "cache_creation_input_tokens": 8977,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 8977
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 4352,
+      "outputTokens": 27,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0004487,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-opus-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 38853,
+      "cacheReadInputTokens": 326900,
+      "cacheCreationInputTokens": 188400,
+      "webSearchRequests": 0,
+      "costUSD": 1.9023539999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8504,
+      "cacheCreationEphemeral5mInputTokens": 149146,
+      "cacheCreationEphemeral1hInputTokens": 39254,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "extra_usage_disabled",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "auditor-seguridad": 1,
+      "auditor-calidad": 1,
+      "validador-hallazgos": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Los dos auditores devolvieron 13 hallazgos cada uno. Quité 6 duplicados y quedaron 20, y el validador los confirmó todos (no rechazó ninguno). La severidad de la tabla es la ajustada por el validador.\n\n| ID | Severidad | Fichero:líneas | Título |\n|---|---|---|---|\n| F01 | critical | lan_transfer/api.py:147-155 | `require_admin` deja pasar también a usuarios normales |\n| F02 | critical | lan_transfer/api.py:1185-1200 | La descarga ZIP no comprueba permisos: cualquiera sin sesión se lleva todos los ficheros |\n| F03 | high | lan_transfer/api.py:208-209 | Cualquier usuario autenticado puede borrar cualquier fichero |\n| F04 | high | lan_transfer/auth.py:551-553 | Tokens de sesión predecibles (SHA-256 del usuario y la hora) |\n| F05 | high | lan_transfer/auth.py:127-157 | La cuenta admin se crea con la contraseña fija `12345678` y el asistente de configuración está desactivado |\n| F06 | high | lan_transfer/auth.py:564-591 | Revocación de sesiones rota: se modifica el diccionario mientras se recorre |\n| F07 | medium | lan_transfer/auth.py:21 | La sesión dura unos 500 días por mezclar milisegundos y segundos |\n| F08 | medium | lan_transfer/api.py:378-388 | La cookie de sesión no lleva HttpOnly ni Secure |\n| F15 | medium | lan_transfer/auth.py:238-259 | `snapshot_state` hace una copia superficial y el rollback no restaura nada |\n| F16 | medium | lan_transfer/auth.py:407-434 | `update_user` deja el registro a medio modificar si falla una validación |\n| F18 | medium | lan_transfer/storage.py:205-218 | El rollback de `reassign_owner_with_ids` no funciona por la copia superficial |\n| F13 | low | lan_transfer/auth.py:495-505 | Se pueden enumerar usuarios por tiempo de respuesta |\n| F19 | low | lan_transfer/storage.py:503-506 | El fichero de origen del ZIP no se cierra si falla la copia |\n| F20 | low | lan_transfer/auth.py:32 | La regex del nombre de usuario no está anclada al final |\n| F22 | low | lan_transfer/storage.py:364 | `uploaded_at` es una fecha sin zona horaria (`utcnow`) |\n| F23 | low | lan_transfer/audit.py:53-57 | `redact_sensitive` no entra en los diccionarios anidados |\n| F26 | low | lan_transfer/api.py:1106-1110 | Carrera entre `exists()` y `stat()` en la descarga |\n| F11 | info | lan_transfer/security.py:113-118 | `ensure_inside` comprueba la ruta con `startswith` |\n| F12 | info | lan_transfer/auth.py:170-175 | Los hashes de contraseña no se comparan en tiempo constante |\n| F25 | info | lan_transfer/api.py:585-587 | `admin_status` repite a mano los valores de las constantes |\n\nDos cosas que conviene saber antes de usar estos resultados:\n- **Tiempos estimados:** no tenía acceso al reloj del sistema. `started_at` sale del identificador de la ejecución, y `finished_at` y `wall_time_s` (259 s) los he calculado a partir de lo que tardaron los agentes. No son mediciones reales.\n- **Una fusión discutible:** el hallazgo de calidad sobre el tamaño de `create_app` (F21, api.py:397-1365) cubre un rango tan amplio que se solapaba con F02, F25 y F26. Lo fusioné en F02 por tener la severidad más alta, y mantuve F25 y F26 como hallazgos aparte. Lo explico en `notes`.\n\nResultado: `C:/Users/Nicolas/AppData/Local/Temp/auditllm_run/lan-file-transfer__skill__seeded__r1_20261214-014021/salida.json`",
+  "ttft_ms": 2527,
+  "type": "result",
+  "duration_ms": 255931,
+  "uuid": "93202070-43d4-431c-b0f3-82261ddce86d",
+  "ttft_stream_ms": 1497,
+  "time_to_request_ms": 473,
+  "time_to_request_phases_ms": {
+    "other": 1,
+    "system_prompt": 3,
+    "resume_other": 1,
+    "process_user_input": 0,
+    "input_attachments": 2,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 27,
+    "tool_pool_refresh": 0,
+    "init_message": 4,
+    "init_frame_send": 3,
+    "engine_pickup": 1,
+    "loop_entry": 3,
+    "message_prep": 1,
+    "model_config_wait": 414,
+    "autocompact": 0,
+    "request_announcements": 3,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 6,
+    "message_normalization": 0,
+    "client_creation": 1,
+    "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 12,
+  "time_to_request_cpu_ms": 94,
+  "time_to_request_major_faults": 6722,
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 1,
+    "cpu_ms": 0,
+    "major_faults": 224,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 1,
+    "render_ms": 0,
+    "producers": 42,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 2,
+    "placement_ms": 1,
+    "render_ms": 2,
+    "after_ms": 0,
+    "other_ms": 1,
+    "tools": 5,
+    "new_schemas": 5
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 8,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 0,
+    "plans_ms": 1,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 1,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 1497,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-20T10:58:12.766Z"
+}

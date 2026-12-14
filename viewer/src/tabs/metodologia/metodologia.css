@@ -1,0 +1,29 @@
+/* Pestaña Metodología: índice lateral + secciones. */
+.doc { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: start; }
+.doc-toc { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.doc-toc a { color: var(--text-2); text-decoration: none; padding: 3px 8px; border-radius: 5px; }
+.doc-toc a:hover { background: var(--surface-2); color: var(--text); }
+.doc-body { max-width: 980px; }
+.doc-lead { font-size: 17px; line-height: 1.5; margin: 0 0 22px; }
+.doc-sec { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 16px; scroll-margin-top: 12px; }
+.doc-sec h2 { margin: 0 0 10px; font-size: 17px; }
+.doc-sec h3 { font-size: 14px; margin: 14px 0 8px; }
+.doc-sec p, .doc-sec li { max-width: 85ch; }
+.doc-sec table { margin: 6px 0; }
+.doc-sec .cards { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.doc-sec code { font-family: var(--mono); font-size: 12px; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.nowrap { white-space: nowrap; }
+
+/* diagramas de flujo */
+.flow { display: flex; align-items: center; gap: 6px; margin: 6px 0 12px; overflow-x: auto; padding-bottom: 4px; }
+.flow-box { display: flex; flex-direction: column; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; flex: 0 1 auto; max-width: 170px; }
+.flow-box span { color: var(--text-2); font-size: 11.5px; }
+.flow-box.st { border-left: 4px solid var(--static); }
+.flow-box.sk { border-left: 4px solid var(--skill); }
+.flow-par { display: flex; flex-direction: column; gap: 6px; }
+.flow-arrow { color: var(--text-3); font-size: 18px; }
+
+@media (max-width: 760px) {
+  .doc { grid-template-columns: 1fr; }
+  .doc-toc { position: static; flex-direction: row; flex-wrap: wrap; }
+}

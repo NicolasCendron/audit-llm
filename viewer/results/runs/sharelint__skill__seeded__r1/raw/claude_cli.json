@@ -1,0 +1,199 @@
+{
+  "duration_api_ms": 357228,
+  "stop_reason": "end_turn",
+  "session_id": "6abe6edd-f729-4294-8368-63a0b9c69576",
+  "total_cost_usd": 2.1416523000000005,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 31638,
+    "cache_read_input_tokens": 94686,
+    "output_tokens": 15635,
+    "output_tokens_details": {
+      "thinking_tokens": 1252
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31638,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1506,
+        "cache_read_input_tokens": 28507,
+        "cache_creation_input_tokens": 9169,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 9169
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 4336,
+      "outputTokens": 27,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.00044709999999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-opus-5-5": {
+      "inputTokens": 76,
+      "outputTokens": 41601,
+      "cacheReadInputTokens": 1081436,
+      "cacheCreationInputTokens": 199536,
+      "webSearchRequests": 0,
+      "costUSD": 2.1412052000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10671,
+      "cacheCreationEphemeral5mInputTokens": 167898,
+      "cacheCreationEphemeral1hInputTokens": 31638,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "extra_usage_disabled",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "auditor-seguridad": 1,
+      "auditor-calidad": 1,
+      "validador-hallazgos": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "La auditoría de **sharelint** terminó: de 16 hallazgos únicos, el validador confirmó 14 y rechazó 2.\n\n| Id | Severidad | Fichero:líneas | Título |\n|---|---|---|---|\n| F01 | high | `src/sharelint/scanners/archive.py:39-53` | `normalized_member_name` acepta rutas absolutas de miembros ZIP |\n| F02 | high | `src/sharelint/packing.py:162-187` | Miembros ZIP con ruta absoluta reempaquetados en el artefacto publicado |\n| F07 | high | `src/sharelint/scanners/text.py:84-90` | La comprobación de Luhn dobla los dígitos equivocados |\n| F03 | medium | `src/sharelint/scanners/ooxml.py:71-78` | El filtro DOCTYPE/ENTITY se evita con `re.match` anclado al inicio |\n| F06 | medium | `src/sharelint/config.py:124-143` | `resolve_settings` modifica el diccionario global `BUILTIN_PROFILES` |\n| F10 | medium | `src/sharelint/packing.py:714-724` | Si el pack se bloquea con el recibo por defecto, no se escribe evidencia |\n| F11 | medium | `src/sharelint/config.py:150-155` | `--no-strict` no puede desactivar el strict de un perfil |\n| F14 | medium | `src/sharelint/reporters.py:46-50` | `_terminal_safe` no escapa ESC (0x1B) ni de 0x1C a 0x1F |\n| F16 | medium | `src/sharelint/privacy.py:57-58` | La clave HMAC es fija aunque la documentación promete una nueva por informe |\n| F17 | medium | `src/sharelint/context.py:119-123` | `consume` puede rebasar el presupuesto de bytes y en el lote el restante puede quedar negativo |\n| F18 | medium | `src/sharelint/cli.py:31-37` | Falta U+202E en los bidi peligrosos (off-by-one en `range`) |\n| F12 | low | `src/sharelint/cli.py:345-347` | `_write_or_print` sobrescribe el destino y deja un `except` muerto |\n| F19 | low | `src/sharelint/packing.py:353-354` | `created_at` del recibo de pack con hora local sin zona horaria |\n| F20 | low | `src/sharelint/packing.py:282-291` | Fuga del descriptor en `_sha256_file` cuando se lanza una excepción |\n\nEl validador rechazó F05 (falta `O_NOFOLLOW` al empaquetar, pero las comprobaciones de identidad ya lo cubren) y F15 (lectura de miembros ZIP sin límite, que en realidad está acotada).\n\nHay tres cosas del resultado que conviene saber:\n\n- **Un defecto real quedó sin validar.** La regla de duplicados (mismo fichero y líneas a menos de 3) hizo que F01 absorbiera F08. F08 es un problema distinto: `_is_symlink` (`archive.py:56-58`) no detecta los enlaces simbólicos de los ZIP. Por eso el validador no lo revisó.\n- **Los tiempos son aproximados.** No tenía forma de leer el reloj. Tomé la hora de inicio del nombre de la carpeta de la ejecución (01:44:38). La hora de fin (01:49:00) y la duración total (262 s) las estimé a partir de lo que tardaron los agentes.\n- **Los duplicados absorbidos también están en `findings`.** F04, F08, F09 y F13 aparecen con `verdict` `rejected`, pero no se cuentan en el resumen, que se refiere a los 16 únicos. Si el conversor espera solo los 16, habría que quitarlos. Todo esto queda explicado en `notes`.\n\nEl paso 1 se limitó a las comprobaciones: WS contiene 34 ficheros `.py` y ninguna carpeta ni documento excluido.\n\nResultado: `C:/Users/Nicolas/AppData/Local/Temp/auditllm_run/sharelint__skill__seeded__r1_20261214-014438/salida.json`",
+  "ttft_ms": 3721,
+  "type": "result",
+  "duration_ms": 301387,
+  "uuid": "f0010964-ef9c-4bf0-b159-96800966200e",
+  "ttft_stream_ms": 2627,
+  "time_to_request_ms": 391,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 14,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 3,
+    "input_hooks": 0,
+    "conversation_append": 1,
+    "transcript_persist": 20,
+    "tool_pool_refresh": 1,
+    "init_message": 7,
+    "init_frame_send": 3,
+    "engine_pickup": 1,
+    "loop_entry": 2,
+    "message_prep": 1,
+    "model_config_wait": 0,
+    "autocompact": 1,
+    "request_announcements": 6,
+    "query_setup": 1,
+    "model_gates": 312,
+    "tool_schema_build": 8,
+    "message_normalization": 1,
+    "client_creation": 3,
+    "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 13,
+  "time_to_request_cpu_ms": 141,
+  "time_to_request_major_faults": 5499,
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 2,
+    "cpu_ms": 0,
+    "major_faults": 235,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 1,
+    "render_ms": 0,
+    "producers": 42,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 3,
+    "placement_ms": 1,
+    "render_ms": 4,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 5,
+    "new_schemas": 5
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 1,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 8,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 1,
+    "headers_ms": 0,
+    "cache_break_record_ms": 0,
+    "plans_ms": 1,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 2627,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-20T10:58:12.766Z"
+}

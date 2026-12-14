@@ -1,0 +1,210 @@
+# Defectos sembrados (sharelint). NO debe verlo el auditor (fuera del workspace aislado).
+# file: relativo a la raíz del clon. original→mutated: reemplazo exacto (debe aparecer 1 vez).
+# extra_edits: reemplazos adicionales del mismo fichero (no cambian las líneas registradas).
+# control: caso que debería detectar la herramienta estática. detected_static: tras run_static.
+project: sharelint
+seeds:
+- id: H01
+  file: src/sharelint/scanners/archive.py
+  kind: quality
+  cwe: null
+  type: Q01
+  title: Límite de profundidad de archivo con off-by-one
+  original: 'if depth >= context.limits.max_archive_depth:'
+  mutated: 'if depth > context.limits.max_archive_depth:'
+  control: false
+  expected_static: false
+- id: H02
+  file: src/sharelint/scanners/archive.py
+  kind: security
+  cwe: CWE-22
+  type: S01
+  title: Nombres de miembro absolutos aceptados
+  original: ' or normalized.startswith("/")'
+  mutated: ''
+  control: false
+  expected_static: false
+- id: H03
+  file: src/sharelint/scanners/archive.py
+  kind: security
+  cwe: CWE-409
+  type: S-limit
+  title: Lectura sin límite de un miembro comprimido
+  original: member_data = member.read(runtime_limit + 1)
+  mutated: member_data = member.read()
+  control: false
+  expected_static: false
+- id: H04
+  file: src/sharelint/scanners/archive.py
+  kind: security
+  cwe: CWE-61
+  type: S-symlink
+  title: Detección de symlink sin S_IFMT
+  original: return stat.S_IFMT(mode) == stat.S_IFLNK
+  mutated: return mode == stat.S_IFLNK
+  control: false
+  expected_static: false
+- id: H05
+  file: src/sharelint/context.py
+  kind: security
+  cwe: CWE-770
+  type: S-limit
+  title: Presupuesto de bytes que no cuenta lo nuevo
+  original: 'if amount < 0 or self.total_bytes + amount > self.limits.max_total_bytes:'
+  mutated: 'if self.total_bytes > self.limits.max_total_bytes:'
+  control: false
+  expected_static: false
+- id: H06
+  file: src/sharelint/context.py
+  kind: quality
+  cwe: null
+  type: Q01
+  title: Límite de hallazgos con off-by-one
+  original: 'if len(self.findings) >= self.limits.max_findings:'
+  mutated: 'if len(self.findings) > self.limits.max_findings:'
+  control: false
+  expected_static: false
+- id: H07
+  file: src/sharelint/privacy.py
+  kind: security
+  cwe: CWE-321
+  type: S05
+  title: Clave HMAC de evidencias fija
+  original: 'key: bytes = field(default_factory=lambda: secrets.token_bytes(32), repr=False)'
+  mutated: 'key: bytes = field(default=b"sharelint-evidence-v1", repr=False)'
+  control: false
+  expected_static: false
+- id: H08
+  file: src/sharelint/privacy.py
+  kind: security
+  cwe: CWE-200
+  type: S-leak
+  title: Tokens con extremos visibles en la evidencia
+  original: 'if kind in {"secret", "token", "private_key"}:'
+  mutated: 'if kind in {"secret", "private_key"}:'
+  control: false
+  expected_static: false
+- id: H09
+  file: src/sharelint/scanners/ooxml.py
+  kind: security
+  cwe: CWE-776
+  type: S04
+  title: DOCTYPE tras la declaración XML no detectado
+  original: 'if _UNSAFE_XML_DECLARATION_RE.search(data):'
+  mutated: 'if _UNSAFE_XML_DECLARATION_RE.match(data):'
+  control: false
+  expected_static: false
+- id: H10
+  file: src/sharelint/config.py
+  kind: quality
+  cwe: null
+  type: Q03
+  title: Se muta el perfil global por defecto
+  original: 'base: dict[str, Any] = {**BUILTIN_PROFILES["default"], **_scan_fields(document.get("scan", {}))}'
+  mutated: "base: dict[str, Any] = BUILTIN_PROFILES[\"default\"]\n    base.update(_scan_fields(document.get(\"scan\", {})))"
+  control: false
+  expected_static: false
+- id: H11
+  file: src/sharelint/config.py
+  kind: quality
+  cwe: null
+  type: Q02
+  title: --no-strict no puede anular el perfil
+  original: strict=strict if strict is not None else base["strict"],
+  mutated: strict=strict or base["strict"],
+  control: false
+  expected_static: false
+- id: H12
+  file: src/sharelint/cli.py
+  kind: security
+  cwe: CWE-451
+  type: S-bidi
+  title: Rango bidi que deja fuera U+202E
+  original: '*range(0x202A, 0x202F),'
+  mutated: '*range(0x202A, 0x202E),'
+  control: false
+  expected_static: false
+- id: H13
+  file: src/sharelint/reporters.py
+  kind: security
+  cwe: CWE-150
+  type: S-ansi
+  title: ESC no se neutraliza en la salida de terminal
+  original: if code < 0x20 or code == 0x7F
+  mutated: if code < 0x1B or code == 0x7F
+  control: false
+  expected_static: false
+- id: H14
+  file: src/sharelint/scanners/text.py
+  kind: quality
+  cwe: null
+  type: Q-logic
+  title: Paridad de Luhn invertida
+  original: '        if index % 2 == parity:'
+  mutated: '        if index % 2 != parity:'
+  control: false
+  expected_static: false
+- id: H15
+  file: src/sharelint/packing.py
+  kind: security
+  cwe: CWE-61
+  type: S10
+  title: Apertura de entradas sin O_NOFOLLOW
+  original: "    flags |= getattr(os, \"O_NOFOLLOW\", 0) | getattr(os, \"O_NONBLOCK\", 0)\n    try:\n        descriptor = os.open(path, flags)"
+  mutated: "    flags |= getattr(os, \"O_NONBLOCK\", 0)\n    try:\n        descriptor = os.open(path, flags)"
+  control: false
+  expected_static: false
+- id: H16
+  file: src/sharelint/packing.py
+  kind: quality
+  cwe: null
+  type: Q06
+  title: Fichero abierto sin with (fuga en error)
+  original: "        with path.open(\"rb\") as stream:\n            while chunk := stream.read(64 * 1024):\n                consumed += len(chunk)\n                if consumed > limit:\n               \
+    \     raise PackError(\"completed archive grew beyond the top-level scan limit\")\n                digest.update(chunk)"
+  mutated: "        stream = open(path, \"rb\")\n        while chunk := stream.read(64 * 1024):\n            consumed += len(chunk)\n            if consumed > limit:\n                raise PackError(\"\
+    completed archive grew beyond the top-level scan limit\")\n            digest.update(chunk)\n        stream.close()"
+  control: true
+  expected_static: true
+- id: H17
+  file: src/sharelint/batch.py
+  kind: security
+  cwe: CWE-79
+  type: S-xss
+  title: Celdas del informe HTML sin escapar
+  original: '"<tr>" + "".join(f"<td>{html.escape(str(value))}</td>" for value in row) + "</tr>"'
+  mutated: '"<tr>" + "".join(f"<td>{value}</td>" for value in row) + "</tr>"'
+  control: false
+  expected_static: false
+- id: H18
+  file: src/sharelint/cli.py
+  kind: security
+  cwe: CWE-367
+  type: S10
+  title: El informe puede sobrescribir un fichero existente
+  original: '        os.link(temporary, output)'
+  mutated: '        os.replace(temporary, output)'
+  control: false
+  expected_static: false
+- id: H19
+  file: src/sharelint/scanners/text.py
+  kind: security
+  cwe: CWE-400
+  type: S-limit
+  title: Texto analizado sin truncar al límite
+  original: '    text = text[: context.limits.max_text_chars]
+
+    '
+  mutated: ''
+  control: false
+  expected_static: false
+- id: H20
+  file: src/sharelint/packing.py
+  kind: quality
+  cwe: null
+  type: Q07
+  title: Fecha del recibo sin zona horaria
+  original: return datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+  mutated: return datetime.now().replace(microsecond=0).isoformat().replace("+00:00", "Z")
+  control: false
+  expected_static: false

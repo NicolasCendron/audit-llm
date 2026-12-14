@@ -1,0 +1,1226 @@
+[
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 25,
+      "row": 1
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\app.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import: `pathlib.Path`"
+    },
+    "location": {
+      "column": 21,
+      "row": 1
+    },
+    "message": "`pathlib.Path` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 19,
+      "row": 155
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\app.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 155
+    },
+    "message": "`get_brand_logo` is too complex (15 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 155,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "PLW0603",
+    "end_location": {
+      "column": 29,
+      "row": 441
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\backup.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 441
+    },
+    "message": "Using the global statement to update `_scheduler_thread` is discouraged",
+    "name": "global-statement",
+    "noqa_row": 441,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/global-statement"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 25,
+      "row": 201
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\docker_update.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 201
+    },
+    "message": "`docker_update_status` is too complex (16 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 201,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "SIM105",
+    "end_location": {
+      "column": 17,
+      "row": 338
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\docker_update.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "import contextlib\r\n",
+          "end_location": {
+            "column": 1,
+            "row": 12
+          },
+          "location": {
+            "column": 1,
+            "row": 12
+          }
+        },
+        {
+          "content": "with contextlib.suppress(RuntimeError)",
+          "end_location": {
+            "column": 12,
+            "row": 335
+          },
+          "location": {
+            "column": 9,
+            "row": 335
+          }
+        },
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 339
+          },
+          "location": {
+            "column": 1,
+            "row": 337
+          }
+        }
+      ],
+      "message": "Replace `try`-`except`-`pass` with `with contextlib.suppress(RuntimeError): ...`"
+    },
+    "location": {
+      "column": 9,
+      "row": 335
+    },
+    "message": "Use `contextlib.suppress(RuntimeError)` instead of `try`-`except`-`pass`",
+    "name": "suppressible-exception",
+    "noqa_row": 335,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/suppressible-exception"
+  },
+  {
+    "cell": null,
+    "code": "SIM105",
+    "end_location": {
+      "column": 13,
+      "row": 28
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\host_control.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "import contextlib\r\n",
+          "end_location": {
+            "column": 1,
+            "row": 6
+          },
+          "location": {
+            "column": 1,
+            "row": 6
+          }
+        },
+        {
+          "content": "with contextlib.suppress(RuntimeError)",
+          "end_location": {
+            "column": 8,
+            "row": 22
+          },
+          "location": {
+            "column": 5,
+            "row": 22
+          }
+        },
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 29
+          },
+          "location": {
+            "column": 1,
+            "row": 27
+          }
+        }
+      ],
+      "message": "Replace `try`-`except`-`pass` with `with contextlib.suppress(RuntimeError): ...`"
+    },
+    "location": {
+      "column": 5,
+      "row": 22
+    },
+    "message": "Use `contextlib.suppress(RuntimeError)` instead of `try`-`except`-`pass`",
+    "name": "suppressible-exception",
+    "noqa_row": 22,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/suppressible-exception"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 22,
+      "row": 362
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\nextion_display.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 362
+    },
+    "message": "`render_status` is too complex (11 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 362,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 21,
+      "row": 492
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\nextion_display.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 492
+    },
+    "message": "`handle_touch` is too complex (24 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 492,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 17,
+      "row": 37
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\nfc_reader.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 37
+    },
+    "message": "`activate_uid` is too complex (11 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 37,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "SIM102",
+    "end_location": {
+      "column": 51,
+      "row": 141
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\nfc_reader.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 140
+    },
+    "message": "Use a single `if` statement instead of nested `if` statements",
+    "name": "collapsible-if",
+    "noqa_row": 140,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/collapsible-if"
+  },
+  {
+    "cell": null,
+    "code": "E731",
+    "end_location": {
+      "column": 83,
+      "row": 346
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\api.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "def enabled(value):\r\n        return str(value or \"\").lower() in {\"1\", \"true\", \"yes\", \"on\"}",
+          "end_location": {
+            "column": 83,
+            "row": 346
+          },
+          "location": {
+            "column": 5,
+            "row": 346
+          }
+        }
+      ],
+      "message": "Rewrite `enabled` as a `def`"
+    },
+    "location": {
+      "column": 5,
+      "row": 346
+    },
+    "message": "Do not assign a `lambda` expression, use a `def`",
+    "name": "lambda-assignment",
+    "noqa_row": 346,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/lambda-assignment"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 41,
+      "row": 5
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\auth.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import datetime",
+          "end_location": {
+            "column": 41,
+            "row": 5
+          },
+          "location": {
+            "column": 1,
+            "row": 5
+          }
+        }
+      ],
+      "message": "Remove unused import: `datetime.timedelta`"
+    },
+    "location": {
+      "column": 32,
+      "row": 5
+    },
+    "message": "`datetime.timedelta` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 5,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 10,
+      "row": 78
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\auth.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 78
+    },
+    "message": "`login` is too complex (11 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 78,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 56,
+      "row": 1
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\barcodes.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from flask import Blueprint, request, redirect",
+          "end_location": {
+            "column": 56,
+            "row": 1
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import: `flask.jsonify`"
+    },
+    "location": {
+      "column": 49,
+      "row": 1
+    },
+    "message": "`flask.jsonify` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 22,
+      "row": 38
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\barcodes.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 38
+    },
+    "message": "`barcode_speichern` is too complex (16 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 38,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 15,
+      "row": 319
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\barcodes.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 18,
+            "row": 319
+          },
+          "location": {
+            "column": 5,
+            "row": 319
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `produkt_id`"
+    },
+    "location": {
+      "column": 5,
+      "row": 319
+    },
+    "message": "Local variable `produkt_id` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 319,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 43,
+      "row": 24
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\home_assistant.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 24
+    },
+    "message": "`sync_home_assistant_shopping_list_data` is too complex (13 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 24,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 25,
+      "row": 68
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\inventory.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 68
+    },
+    "message": "`_record_stock_change` is too complex (11 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 68,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 25,
+      "row": 142
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\locations.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 142
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 142,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 39,
+      "row": 142
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\locations.py",
+    "fix": null,
+    "location": {
+      "column": 38,
+      "row": 142
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 142,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 25,
+      "row": 185
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\locations.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 185
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 185,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 39,
+      "row": 185
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\locations.py",
+    "fix": null,
+    "location": {
+      "column": 38,
+      "row": 185
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 185,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 42,
+      "row": 277
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\locations.py",
+    "fix": null,
+    "location": {
+      "column": 41,
+      "row": 277
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 277,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 40,
+      "row": 278
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\locations.py",
+    "fix": null,
+    "location": {
+      "column": 39,
+      "row": 278
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 278,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 80,
+      "row": 278
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\locations.py",
+    "fix": null,
+    "location": {
+      "column": 79,
+      "row": 278
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 278,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 42,
+      "row": 291
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\locations.py",
+    "fix": null,
+    "location": {
+      "column": 41,
+      "row": 291
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 291,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 82,
+      "row": 291
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\locations.py",
+    "fix": null,
+    "location": {
+      "column": 81,
+      "row": 291
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 291,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 120,
+      "row": 291
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\locations.py",
+    "fix": null,
+    "location": {
+      "column": 119,
+      "row": 291
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 291,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 22,
+      "row": 300
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\locations.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 300
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 300,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 30,
+      "row": 31
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\settings.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 31
+    },
+    "message": "`create_settings_blueprint` is too complex (34 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 31,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 83,
+      "row": 201
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\settings.py",
+    "fix": null,
+    "location": {
+      "column": 82,
+      "row": 201
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 201,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 25,
+      "row": 187
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\setup.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 187
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 187,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 14,
+      "row": 278
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\routes\\statistics.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 278
+    },
+    "message": "`statistik` is too complex (14 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 278,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "PLW0603",
+    "end_location": {
+      "column": 27,
+      "row": 36
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\scanner.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 36
+    },
+    "message": "Using the global statement to update `_last_decode_ms` is discouraged",
+    "name": "global-statement",
+    "noqa_row": 36,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/global-statement"
+  },
+  {
+    "cell": null,
+    "code": "PLW0603",
+    "end_location": {
+      "column": 43,
+      "row": 36
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\scanner.py",
+    "fix": null,
+    "location": {
+      "column": 29,
+      "row": 36
+    },
+    "message": "Using the global statement to update `_last_detected` is discouraged",
+    "name": "global-statement",
+    "noqa_row": 36,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/global-statement"
+  },
+  {
+    "cell": null,
+    "code": "PLW0603",
+    "end_location": {
+      "column": 58,
+      "row": 36
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\scanner.py",
+    "fix": null,
+    "location": {
+      "column": 45,
+      "row": 36
+    },
+    "message": "Using the global statement to update `_last_scan_at` is discouraged",
+    "name": "global-statement",
+    "noqa_row": 36,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/global-statement"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 8,
+      "row": 88
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\scanner.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 88
+    },
+    "message": "`run` is too complex (11 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 88,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 22,
+      "row": 128
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\scanner.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 25,
+            "row": 128
+          },
+          "location": {
+            "column": 17,
+            "row": 128
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `state`"
+    },
+    "location": {
+      "column": 17,
+      "row": 128
+    },
+    "message": "Local variable `state` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 128,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "PLW0603",
+    "end_location": {
+      "column": 32,
+      "row": 36
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\scanner_booking.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 36
+    },
+    "message": "Using the global statement to update `_notification_worker` is discouraged",
+    "name": "global-statement",
+    "noqa_row": 36,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/global-statement"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 17,
+      "row": 61
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\scanner_booking.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 61
+    },
+    "message": "`book_barcode` is too complex (13 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 61,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 10,
+      "row": 121
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\scanner_booking.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 121
+    },
+    "message": "`_book` is too complex (14 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 121,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 14,
+      "row": 7
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\scanner_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 8
+          },
+          "location": {
+            "column": 1,
+            "row": 7
+          }
+        }
+      ],
+      "message": "Remove unused import: `socket`"
+    },
+    "location": {
+      "column": 8,
+      "row": 7
+    },
+    "message": "`socket` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 7,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "PLW0603",
+    "end_location": {
+      "column": 27,
+      "row": 72
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\scanner_client.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 72
+    },
+    "message": "Using the global statement to update `_discovered_url` is discouraged",
+    "name": "global-statement",
+    "noqa_row": 72,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/global-statement"
+  },
+  {
+    "cell": null,
+    "code": "SIM115",
+    "end_location": {
+      "column": 42,
+      "row": 176
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\scanner_client.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 176
+    },
+    "message": "Use a context manager for opening files",
+    "name": "open-file-without-context-manager",
+    "noqa_row": 176,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/open-file-without-context-manager"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 10,
+      "row": 1
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\translation.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import: `os`"
+    },
+    "location": {
+      "column": 8,
+      "row": 1
+    },
+    "message": "`os` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "E731",
+    "end_location": {
+      "column": 83,
+      "row": 75
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\usb_scanner.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "def enabled(value):\r\n        return str(value or \"\").lower() in {\"1\", \"true\", \"yes\", \"on\"}",
+          "end_location": {
+            "column": 83,
+            "row": 75
+          },
+          "location": {
+            "column": 5,
+            "row": 75
+          }
+        }
+      ],
+      "message": "Rewrite `enabled` as a `def`"
+    },
+    "location": {
+      "column": 5,
+      "row": 75
+    },
+    "message": "Do not assign a `lambda` expression, use a `def`",
+    "name": "lambda-assignment",
+    "noqa_row": 75,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/lambda-assignment"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 8,
+      "row": 169
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\usb_scanner.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 169
+    },
+    "message": "`run` is too complex (15 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 169,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "SIM115",
+    "end_location": {
+      "column": 18,
+      "row": 45
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\utils\\apns.py",
+    "fix": null,
+    "location": {
+      "column": 14,
+      "row": 45
+    },
+    "message": "Use a context manager for opening files",
+    "name": "open-file-without-context-manager",
+    "noqa_row": 45,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/open-file-without-context-manager"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 15,
+      "row": 4
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\utils\\auth.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 5
+          },
+          "location": {
+            "column": 1,
+            "row": 4
+          }
+        }
+      ],
+      "message": "Remove unused import: `secrets`"
+    },
+    "location": {
+      "column": 8,
+      "row": 4
+    },
+    "message": "`secrets` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 4,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "PLW0603",
+    "end_location": {
+      "column": 34,
+      "row": 19
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\utils\\render.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 19
+    },
+    "message": "Using the global statement to update `_get_language_callback` is discouraged",
+    "name": "global-statement",
+    "noqa_row": 19,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/global-statement"
+  },
+  {
+    "cell": null,
+    "code": "PLW0603",
+    "end_location": {
+      "column": 25,
+      "row": 20
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\utils\\render.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 20
+    },
+    "message": "Using the global statement to update `_translations` is discouraged",
+    "name": "global-statement",
+    "noqa_row": 20,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/global-statement"
+  },
+  {
+    "cell": null,
+    "code": "PLW0603",
+    "end_location": {
+      "column": 28,
+      "row": 21
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\smart-drink-fridge_v2\\utils\\render.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 21
+    },
+    "message": "Using the global statement to update `_current_version` is discouraged",
+    "name": "global-statement",
+    "noqa_row": 21,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/global-statement"
+  }
+]

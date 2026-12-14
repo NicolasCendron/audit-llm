@@ -1,6 +1,7 @@
 assets
-projects/*
-!projects/projects.yaml
-!projects/seeds/
+viewer/projects/*
+!viewer/projects/projects.yaml
+!viewer/projects/seeds/
 .venv/
 __pycache__/
+node_modules/

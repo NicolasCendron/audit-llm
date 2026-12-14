@@ -1,0 +1,31 @@
+{
+  "lan-file-transfer": [
+    "lan-file-transfer/hallazgos_por_categoria.png",
+    "lan-file-transfer/severidad.png",
+    "lan-file-transfer/reglas_herramienta.png",
+    "lan-file-transfer/sembrado.png",
+    "lan-file-transfer/validador.png",
+    "lan-file-transfer/comparacion.png"
+  ],
+  "sharelint": [
+    "sharelint/hallazgos_por_categoria.png",
+    "sharelint/severidad.png",
+    "sharelint/reglas_herramienta.png",
+    "sharelint/sembrado.png",
+    "sharelint/validador.png",
+    "sharelint/comparacion.png"
+  ],
+  "smart-drink-fridge": [
+    "smart-drink-fridge/hallazgos_por_categoria.png",
+    "smart-drink-fridge/severidad.png",
+    "smart-drink-fridge/reglas_herramienta.png",
+    "smart-drink-fridge/sembrado.png",
+    "smart-drink-fridge/validador.png",
+    "smart-drink-fridge/comparacion.png"
+  ],
+  "global": [
+    "global/seguridad_por_proyecto.png",
+    "global/cobertura_sembrada.png",
+    "global/tiempo_coste.png"
+  ]
+}

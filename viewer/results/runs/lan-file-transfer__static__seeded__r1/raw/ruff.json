@@ -1,0 +1,937 @@
+[
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 68,
+      "row": 128
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 52,
+      "row": 128
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 128,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 67,
+      "row": 139
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 51,
+      "row": 139
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 139,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 68,
+      "row": 150
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 52,
+      "row": 150
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 150,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B904",
+    "end_location": {
+      "column": 79,
+      "row": 350
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 350
+    },
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "name": "raise-without-from-inside-except",
+    "noqa_row": 350,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 15,
+      "row": 397
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 397
+    },
+    "message": "`create_app` is too complex (121 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 397,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 58,
+      "row": 435
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 435
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 435,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 58,
+      "row": 468
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 468
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 468,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 53,
+      "row": 484
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 484
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 484,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 58,
+      "row": 520
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 520
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 520,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 53,
+      "row": 548
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 548
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 548,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 54,
+      "row": 596
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 596
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 596,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 46,
+      "row": 604
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 604
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 604,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 58,
+      "row": 676
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 676
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 676,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 54,
+      "row": 704
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 704
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 704,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 63,
+      "row": 735
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 41,
+      "row": 735
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 735,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 54,
+      "row": 742
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 742
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 742,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 54,
+      "row": 776
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 776
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 776,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 54,
+      "row": 808
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 808
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 808,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 26,
+      "row": 850
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 15,
+      "row": 850
+    },
+    "message": "`delete_user` is too complex (12 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 850,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 54,
+      "row": 853
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 853
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 853,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "SIM117",
+    "end_location": {
+      "column": 43,
+      "row": 859
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 858
+    },
+    "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+    "name": "multiple-with-statements",
+    "noqa_row": 858,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-with-statements"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 64,
+      "row": 915
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 42,
+      "row": 915
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 915,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 54,
+      "row": 922
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 922
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 922,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 54,
+      "row": 949
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 949
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 949,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "SIM117",
+    "end_location": {
+      "column": 43,
+      "row": 963
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 962
+    },
+    "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+    "name": "multiple-with-statements",
+    "noqa_row": 962,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-with-statements"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 26,
+      "row": 995
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 15,
+      "row": 995
+    },
+    "message": "`upload_file` is too complex (15 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 995,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 54,
+      "row": 1002
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 1002
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 1002,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 58,
+      "row": 1093
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 1093
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 1093,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 58,
+      "row": 1135
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 1135
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 1135,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 58,
+      "row": 1190
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 1190
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 1190,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 54,
+      "row": 1247
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 1247
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 1247,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 26,
+      "row": 1281
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 15,
+      "row": 1281
+    },
+    "message": "`delete_file` is too complex (11 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 1281,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 54,
+      "row": 1284
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\api.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 1284
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 1284,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "SIM117",
+    "end_location": {
+      "column": 66,
+      "row": 107
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\audit.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "        with self._lock, self.path.open(\"r\", encoding=\"utf-8\") as handle:\n            for line in handle:\n                try:\n                    event = json.loads(line)\n                except json.JSONDecodeError:\n                    continue\n                if isinstance(event, dict):\n                    events.append(event)",
+          "end_location": {
+            "column": 45,
+            "row": 114
+          },
+          "location": {
+            "column": 1,
+            "row": 106
+          }
+        }
+      ],
+      "message": "Combine `with` statements"
+    },
+    "location": {
+      "column": 9,
+      "row": 106
+    },
+    "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+    "name": "multiple-with-statements",
+    "noqa_row": 106,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-with-statements"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 12,
+      "row": 9
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\auth.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 10
+          },
+          "location": {
+            "column": 1,
+            "row": 9
+          }
+        }
+      ],
+      "message": "Remove unused import: `hmac`"
+    },
+    "location": {
+      "column": 8,
+      "row": 9
+    },
+    "message": "`hmac` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 9,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 15,
+      "row": 13
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\auth.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 14
+          },
+          "location": {
+            "column": 1,
+            "row": 13
+          }
+        }
+      ],
+      "message": "Remove unused import: `secrets`"
+    },
+    "location": {
+      "column": 8,
+      "row": 13
+    },
+    "message": "`secrets` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 13,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 20,
+      "row": 396
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\auth.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 396
+    },
+    "message": "`update_user` is too complex (11 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 396,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 19,
+      "row": 441
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\auth.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 22,
+            "row": 441
+          },
+          "location": {
+            "column": 13,
+            "row": 441
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `record`"
+    },
+    "location": {
+      "column": 13,
+      "row": 441
+    },
+    "message": "Local variable `record` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 441,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "B904",
+    "end_location": {
+      "column": 65,
+      "row": 499
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\auth.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 499
+    },
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "name": "raise-without-from-inside-except",
+    "noqa_row": 499,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except"
+  },
+  {
+    "cell": null,
+    "code": "PLW2901",
+    "end_location": {
+      "column": 21,
+      "row": 625
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\auth.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 625
+    },
+    "message": "`for` loop variable `group_id` overwritten by assignment target",
+    "name": "redefined-for-or-with-target",
+    "noqa_row": 625,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/redefined-for-or-with-target"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 25,
+      "row": 217
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\desktop.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 217
+    },
+    "message": "`choose_directory` is too complex (12 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 217,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 38,
+      "row": 21
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\storage.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from .security import ensure_inside, normalize_relative_parts, safe_relative_path, validate_stored_relative_parts",
+          "end_location": {
+            "column": 131,
+            "row": 21
+          },
+          "location": {
+            "column": 1,
+            "row": 21
+          }
+        }
+      ],
+      "message": "Remove unused import: `.security.UnsafePathError`"
+    },
+    "location": {
+      "column": 23,
+      "row": 21
+    },
+    "message": "`.security.UnsafePathError` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 21,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 26,
+      "row": 289
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\storage.py",
+    "fix": null,
+    "location": {
+      "column": 15,
+      "row": 289
+    },
+    "message": "`save_upload` is too complex (14 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 289,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "SIM115",
+    "end_location": {
+      "column": 43,
+      "row": 477
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\storage.py",
+    "fix": null,
+    "location": {
+      "column": 16,
+      "row": 477
+    },
+    "message": "Use a context manager for opening files",
+    "name": "open-file-without-context-manager",
+    "noqa_row": 477,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/open-file-without-context-manager"
+  },
+  {
+    "cell": null,
+    "code": "SIM115",
+    "end_location": {
+      "column": 34,
+      "row": 503
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2\\lan_transfer\\storage.py",
+    "fix": null,
+    "location": {
+      "column": 30,
+      "row": 503
+    },
+    "message": "Use a context manager for opening files",
+    "name": "open-file-without-context-manager",
+    "noqa_row": 503,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/open-file-without-context-manager"
+  }
+]

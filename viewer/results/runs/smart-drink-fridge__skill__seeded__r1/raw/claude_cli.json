@@ -1,0 +1,199 @@
+{
+  "duration_api_ms": 461219,
+  "stop_reason": "end_turn",
+  "session_id": "70c01122-40a8-4f15-a73e-5f8643763965",
+  "total_cost_usd": 3.4286316,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 38522,
+    "cache_read_input_tokens": 88199,
+    "output_tokens": 19465,
+    "output_tokens_details": {
+      "thinking_tokens": 706
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 38522,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1442,
+        "cache_read_input_tokens": 32878,
+        "cache_creation_input_tokens": 11682,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 11682
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 4356,
+      "outputTokens": 28,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0004496,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-opus-5-5": {
+      "inputTokens": 120,
+      "outputTokens": 53936,
+      "cacheReadInputTokens": 3182505,
+      "cacheCreationInputTokens": 319383,
+      "webSearchRequests": 0,
+      "costUSD": 3.4281820000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11023,
+      "cacheCreationEphemeral5mInputTokens": 280861,
+      "cacheCreationEphemeral1hInputTokens": 38522,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "extra_usage_disabled",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "auditor-seguridad": 1,
+      "auditor-calidad": 1,
+      "validador-hallazgos": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "La auditoría de smart-drink-fridge ha terminado con 23 hallazgos confirmados y 1 rechazado. Los auditores devolvieron 25 hallazgos (11 de seguridad y 14 de calidad). El F22 se fusionó con el F10 porque señalaba las mismas líneas, y quedaron 24 para el validador.\n\nLos tiempos del fichero son aproximados: no había reloj ni shell. La hora de inicio sale del nombre de la carpeta de ejecución y la de fin, de la duración de los subagentes. Está indicado en `notes`.\n\n**Hallazgos confirmados** (la severidad es la que ajustó el validador)\n\n| ID | Sev. | Fichero:líneas | Título |\n|---|---|---|---|\n| F01 | critical | utils/auth.py:217-225 | `admin_required` no comprueba el rol de administrador |\n| F02 | high | routes/auth.py:305-312 | Inyección SQL mediante el parámetro `zeitraum` |\n| F12 | high | backup.py:207-214 | Comparación de fechas con y sin zona horaria en la limpieza de backups |\n| F13 | high | scanner_client.py:282-298 | Error de uno en `flush_queue`: la cola offline nunca se vacía |\n| F14 | high | scanner_booking.py:146-149 | Error de uno en el control de stock: no se puede sacar la última unidad |\n| F03 | medium | routes/auth.py:979-988 | Cualquiera puede activar las cuentas y hacerse admin si `STORNO_PASSWORT` está vacío |\n| F04 | medium | utils/redirects.py:19-26 | Redirección abierta con `///` |\n| F07 | medium | routes/inventory.py:128-132 | Contraseña de anulación comparada sin tiempo constante y sin límite de intentos |\n| F15 | medium | scanner.py:148-149 | El GPIO 17 se abre dos veces y la excepción tumba el scanner |\n| F18 | medium | routes/products.py:26-64 | Alta de producto: `int()` sin capturar, stock negativo y reserva incompleta |\n| F05 | low | routes/settings.py:1027-1029 | Panel del sistema sin control de rol |\n| F06 | low | routes/home_assistant.py:203-205 | La sincronización con Home Assistant no pide autenticación |\n| F08 | low | routes/setup.py:139-158 | Asistente de configuración inicial sin autenticación |\n| F09 | low | routes/api.py:415-422 | Login por PIN del escáner sin límite de intentos |\n| F10 | low | routes/api.py:39-40 | Validación de `scanner_id` sin anclar el final |\n| F11 | low | app.py:27-31 | Sin tokens CSRF y cookie de sesión sin `Secure` |\n| F16 | low | routes/home_assistant.py:105-175 | Sincronización con Home Assistant síncrona y sin exclusión mutua |\n| F17 | low | routes/products.py:375-449 | La fusión de productos lee datos fuera de la transacción |\n| F20 | low | routes/products.py:567-578 | Borrar un producto deja huérfano su stock por ubicación |\n| F21 | low | routes/api.py:185-192 | Conexiones SQLite sin cerrar en rutas de error |\n| F23 | low | routes/mobile_api.py:22-40 | Registro global de intentos de login sin límite y sin lock |\n| F24 | low | utils/auth.py:191-202 | Usuario activo del scanner guardado con escrituras no atómicas |\n| F25 | info | routes/statistics.py:541-659 | Consultas de ranking y de consumo diario duplicadas |\n\nEl rechazado es el F19 (estadísticas que ignoran las reservas con `quelle` a NULL): ninguna ruta de la aplicación guarda reservas con ese campo vacío.\n\nSALIDA: `C:/Users/Nicolas/AppData/Local/Temp/auditllm_run/smart-drink-fridge__skill__seeded__r1_20261214-014940/salida.json`",
+  "ttft_ms": 2710,
+  "type": "result",
+  "duration_ms": 351348,
+  "uuid": "38d54cc3-c9d2-442e-a724-e70281c98e42",
+  "ttft_stream_ms": 1188,
+  "time_to_request_ms": 303,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 14,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 3,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 20,
+    "tool_pool_refresh": 1,
+    "init_message": 7,
+    "init_frame_send": 4,
+    "engine_pickup": 1,
+    "loop_entry": 4,
+    "message_prep": 1,
+    "model_config_wait": 0,
+    "autocompact": 1,
+    "request_announcements": 8,
+    "query_setup": 0,
+    "model_gates": 225,
+    "tool_schema_build": 6,
+    "message_normalization": 1,
+    "client_creation": 1,
+    "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 24,
+  "time_to_request_cpu_ms": 141,
+  "time_to_request_major_faults": 5301,
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 2,
+    "cpu_ms": 0,
+    "major_faults": 233,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 1,
+    "ambient_wait_ms": 1,
+    "render_ms": 0,
+    "producers": 42,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 2,
+    "placement_ms": 2,
+    "render_ms": 2,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 5,
+    "new_schemas": 5
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "messages": 8,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 1,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 1188,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-20T10:58:12.766Z"
+}

@@ -1,0 +1,455 @@
+[
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 18,
+      "row": 446
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\cli.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 446
+    },
+    "message": "`_demo_command` is too complex (11 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 446,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 10,
+      "row": 710
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\cli.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 710
+    },
+    "message": "`_main` is too complex (15 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 710,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 20,
+      "row": 121
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\comparison.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 121
+    },
+    "message": "`compare_reports` is too complex (12 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 121,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 21,
+      "row": 108
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\config.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 108
+    },
+    "message": "`resolve_settings` is too complex (11 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 108,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 15,
+      "row": 84
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\documents.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 84
+    },
+    "message": "`parse_json` is too complex (15 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 84,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 27,
+      "row": 82
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\filesystem.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 82
+    },
+    "message": "`bounded_directory_tree` is too complex (13 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 82,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 18,
+      "row": 16
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\input_io.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 16
+    },
+    "message": "`read_document` is too complex (11 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 16,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 25,
+      "row": 16
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\packing.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import datetime",
+          "end_location": {
+            "column": 35,
+            "row": 16
+          },
+          "location": {
+            "column": 1,
+            "row": 16
+          }
+        }
+      ],
+      "message": "Remove unused import: `datetime.UTC`"
+    },
+    "location": {
+      "column": 22,
+      "row": 16
+    },
+    "message": "`datetime.UTC` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 16,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 18,
+      "row": 218
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\packing.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 218
+    },
+    "message": "`_write_source` is too complex (13 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 218,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "SIM115",
+    "end_location": {
+      "column": 22,
+      "row": 283
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\packing.py",
+    "fix": null,
+    "location": {
+      "column": 18,
+      "row": 283
+    },
+    "message": "Use a context manager for opening files",
+    "name": "open-file-without-context-manager",
+    "noqa_row": 283,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/open-file-without-context-manager"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 9,
+      "row": 637
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\packing.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 637
+    },
+    "message": "`pack` is too complex (38 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 637,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 14,
+      "row": 165
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\scanner.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 165
+    },
+    "message": "`scan_blob` is too complex (13 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 165,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 23,
+      "row": 324
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\scanner.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 324
+    },
+    "message": "`_read_regular_file` is too complex (12 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 324,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 23,
+      "row": 471
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\scanner.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 471
+    },
+    "message": "`_scan_with_context` is too complex (18 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 471,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 17,
+      "row": 111
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\scanners\\archive.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 111
+    },
+    "message": "`scan_archive` is too complex (19 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 111,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 16,
+      "row": 32
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\scanners\\detect.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 32
+    },
+    "message": "`detect_kind` is too complex (13 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 32,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 15,
+      "row": 75
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\scanners\\image.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 75
+    },
+    "message": "`_scan_tiff` is too complex (11 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 75,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 22,
+      "row": 62
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\scanners\\ooxml.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 62
+    },
+    "message": "`_inspect_xml_part` is too complex (19 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 62,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 18,
+      "row": 162
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\scanners\\ooxml.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 162
+    },
+    "message": "`inspect_ooxml` is too complex (17 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 162,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "PLW2901",
+    "end_location": {
+      "column": 18,
+      "row": 87
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\scanners\\text.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 87
+    },
+    "message": "`for` loop variable `digit` overwritten by assignment target",
+    "name": "redefined-for-or-with-target",
+    "noqa_row": 87,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/redefined-for-or-with-target"
+  },
+  {
+    "cell": null,
+    "code": "PLW2901",
+    "end_location": {
+      "column": 22,
+      "row": 89
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\scanners\\text.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 89
+    },
+    "message": "`for` loop variable `digit` overwritten by assignment target",
+    "name": "redefined-for-or-with-target",
+    "noqa_row": 89,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/redefined-for-or-with-target"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 19,
+      "row": 270
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\verification.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 270
+    },
+    "message": "`verify_receipt` is too complex (12 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 270,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 28,
+      "row": 108
+    },
+    "filename": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2\\src\\sharelint\\windows_streams.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 108
+    },
+    "message": "`inspect_windows_streams` is too complex (19 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 108,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  }
+]

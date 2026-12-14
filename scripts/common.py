@@ -1,6 +1,6 @@
 """Utilidades compartidas: rutas, proyectos y escritura de ejecuciones (runs).
 
-Formato de almacenamiento: ver results/SCHEMA.md.
+Formato de almacenamiento: ver viewer/results/SCHEMA.md.
 """
 from __future__ import annotations
 
@@ -15,8 +15,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECTS_DIR = ROOT / "projects"
-RESULTS = ROOT / "results"
+WEB = ROOT / "viewer"                     # proyecto web: contiene projects/ y results/
+PROJECTS_DIR = WEB / "projects"
+RESULTS = WEB / "results"
 RUNS = RESULTS / "runs"
 SRC_BASE = Path(tempfile.gettempdir()) / "auditllm_src"   # copias (sembradas o no) que se auditan
 EXCLUDE_DIRS = (".git", "tests", "test", "docs", "scripts", "__pycache__", ".venv")

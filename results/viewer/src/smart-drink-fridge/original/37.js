@@ -1,1 +1,0 @@
-window.__srcLoaded(["smart-drink-fridge", "original", "utils/db.py", "import sqlite3\n\nfrom database import DB\n\n\ndef get_db():\n    conn = sqlite3.connect(DB)\n    conn.row_factory = sqlite3.Row\n    return conn\n"]);

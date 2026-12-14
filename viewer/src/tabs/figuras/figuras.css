@@ -1,0 +1,9 @@
+/* Figuras PNG: siempre sobre fondo blanco (se generan para diapositivas claras). */
+.figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 16px; }
+.figs figure { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+.figs img { width: 100%; display: block; }
+.figs figcaption { color: #444; font-size: 12px; padding: 6px 4px 0; font-family: var(--mono); }
+
+@media (max-width: 760px) {
+  .figs { grid-template-columns: 1fr; }
+}

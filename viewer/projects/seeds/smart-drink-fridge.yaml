@@ -1,0 +1,210 @@
+# Defectos sembrados (smart-drink-fridge). NO debe verlo el auditor (fuera del workspace aislado).
+# file: relativo a la raíz del clon. original→mutated: reemplazo exacto (debe aparecer 1 vez).
+# extra_edits: reemplazos adicionales del mismo fichero (no cambian las líneas registradas).
+# control: caso que debería detectar la herramienta estática. detected_static: tras run_static.
+project: smart-drink-fridge
+seeds:
+- id: F01
+  file: utils/auth.py
+  kind: security
+  cwe: CWE-285
+  type: S06
+  title: Usuarios desactivados siguen autenticados
+  original: "        WHERE id = ? AND aktiv = 1\n        \"\"\",\n        (user_id,),"
+  mutated: "        WHERE id = ?\n        \"\"\",\n        (user_id,),"
+  control: false
+  expected_static: false
+- id: F02
+  file: utils/auth.py
+  kind: security
+  cwe: CWE-862
+  type: S-authz
+  title: admin_required no comprueba el rol
+  original: "            return redirect(\"/anmelden\")\n        if user[\"rolle\"] != \"admin\":\n            abort(403)\n        return view(*args, **kwargs)\n\n    return wrapped\n\n\ndef settings_admin_required"
+  mutated: "            return redirect(\"/anmelden\")\n        return view(*args, **kwargs)\n\n    return wrapped\n\n\ndef settings_admin_required"
+  control: false
+  expected_static: false
+- id: F03
+  file: utils/auth.py
+  kind: security
+  cwe: CWE-208
+  type: S02
+  title: Token de alta RFID comparado con == (y vacío válido)
+  original: "    if not token or not hmac.compare_digest(\n        token.encode(), values.get(\"rfid_anlernen_token\", \"\").encode()\n    ):"
+  mutated: '    if token != values.get("rfid_anlernen_token", ""):'
+  control: false
+  expected_static: false
+- id: F04
+  file: utils/auth.py
+  kind: security
+  cwe: CWE-330
+  type: S05
+  title: Token de alta RFID predecible
+  original: token = secrets.token_urlsafe(24)
+  mutated: token = str(int(time.time()))
+  control: false
+  expected_static: false
+- id: F05
+  file: utils/auth.py
+  kind: security
+  cwe: CWE-384
+  type: S-session
+  title: Fijación de sesión en el login
+  original: "def login_user(user):\n    session.clear()\n"
+  mutated: 'def login_user(user):
+
+    '
+  control: false
+  expected_static: false
+- id: F06
+  file: routes/api.py
+  kind: security
+  cwe: CWE-20
+  type: S04
+  title: scanner_id validado solo por prefijo
+  original: if not re.fullmatch(r"[A-Za-z0-9._-]{2,64}", scanner_id)
+  mutated: if not re.match(r"[A-Za-z0-9._-]{2,64}", scanner_id)
+  control: false
+  expected_static: false
+- id: F07
+  file: routes/api.py
+  kind: security
+  cwe: CWE-285
+  type: S06
+  title: Escáneres desactivados siguen autenticando
+  original: rows = conn.execute("SELECT * FROM scanner_geraete WHERE aktiv=1").fetchall()
+  mutated: rows = conn.execute("SELECT * FROM scanner_geraete").fetchall()
+  control: false
+  expected_static: false
+- id: F08
+  file: routes/api.py
+  kind: security
+  cwe: CWE-400
+  type: S-limit
+  title: Frame subido leído sin límite
+  original: frame = upload.read(2_000_001) if upload else None
+  mutated: frame = upload.read() if upload else None
+  control: false
+  expected_static: false
+- id: F09
+  file: routes/auth.py
+  kind: security
+  cwe: CWE-89
+  type: S-sqli
+  title: Periodo de la petición interpolado en SQL
+  original: "    if period not in periods:\n        period = \"30\"\n    modifier, period_days, period_label = periods[period]\n    period_sql = \"\"\n    period_params = [user[\"id\"]]\n    if modifier:\n\
+    \        period_sql = (\n            \" AND zeitpunkt >= datetime('now', 'localtime', ?)\"\n        )\n        period_params.append(modifier)"
+  mutated: "    modifier, period_days, period_label = periods.get(period, periods[\"30\"])\n    period_sql = \"\"\n    period_params = [user[\"id\"]]\n    if modifier:\n        period_sql = (\n        \
+    \    f\" AND zeitpunkt >= datetime('now', 'localtime', '-{period} days')\"\n        )"
+  control: false
+  expected_static: false
+- id: F10
+  file: routes/auth.py
+  kind: security
+  cwe: CWE-287
+  type: S06
+  title: Contraseña de alta vacía aceptada si falta la variable
+  original: "        not expected_setup_password\n        or not hmac.compare_digest("
+  mutated: '        not hmac.compare_digest('
+  control: false
+  expected_static: false
+- id: F11
+  file: utils/redirects.py
+  kind: security
+  cwe: CWE-601
+  type: S09
+  title: Redirección abierta con //host
+  original: return not decoded_path.startswith("//") and "\\" not in decoded_path
+  mutated: return "\\" not in decoded_path
+  control: false
+  expected_static: false
+- id: F12
+  file: backup.py
+  kind: security
+  cwe: CWE-22
+  type: S01
+  title: Raíz de copias validada con startswith
+  original: 'if not any(path == root or root in path.parents for root in ALLOWED_BACKUP_ROOTS):'
+  mutated: 'if not any(str(path).startswith(str(root)) for root in ALLOWED_BACKUP_ROOTS):'
+  control: false
+  expected_static: false
+- id: F13
+  file: backup.py
+  kind: security
+  cwe: CWE-59
+  type: S-symlink
+  title: Copias gestionadas pueden ser symlinks
+  original: "        not path.is_symlink()\n        and path.resolve() != database"
+  mutated: '        path.resolve() != database'
+  control: false
+  expected_static: false
+- id: F14
+  file: backup.py
+  kind: quality
+  cwe: null
+  type: Q07
+  title: Fecha de corte aware comparada con naive
+  original: cutoff = datetime.now() - timedelta(days=max_age_days)
+  mutated: cutoff = datetime.now().astimezone() - timedelta(days=max_age_days)
+  control: false
+  expected_static: false
+- id: F15
+  file: docker_update.py
+  kind: security
+  cwe: CWE-20
+  type: S04
+  title: Imagen aceptada por prefijo sin ':'
+  original: 'if image.startswith(f"{EXPECTED_IMAGE}:"):'
+  mutated: 'if image.startswith(EXPECTED_IMAGE):'
+  control: false
+  expected_static: false
+- id: F16
+  file: nextion_display.py
+  kind: quality
+  cwe: null
+  type: Q01
+  title: Última página parcial de usuarios inalcanzable
+  original: "pages = max(1, (len(users) + 4) // 5)\n        self.user_page = min(self.user_page, pages - 1)\n        visible = users["
+  mutated: "pages = max(1, len(users) // 5)\n        self.user_page = min(self.user_page, pages - 1)\n        visible = users["
+  control: false
+  expected_static: false
+- id: F17
+  file: utils/apns.py
+  kind: quality
+  cwe: null
+  type: Q06
+  title: Clave privada abierta sin with (fuga en error)
+  original: "    with open(os.environ[\"APNS_PRIVATE_KEY_PATH\"], \"rb\") as handle:\n        key = serialization.load_pem_private_key(handle.read(), password=None)"
+  mutated: "    handle = open(os.environ[\"APNS_PRIVATE_KEY_PATH\"], \"rb\")\n    key = serialization.load_pem_private_key(handle.read(), password=None)\n    handle.close()"
+  control: true
+  expected_static: true
+- id: F18
+  file: nextion_display.py
+  kind: quality
+  cwe: null
+  type: Q02
+  title: Cantidad 0 mostrada como -1 (falsy)
+  original: amount = booking["menge"] if booking["menge"] is not None else -1
+  mutated: amount = booking["menge"] or -1
+  control: false
+  expected_static: false
+- id: F19
+  file: scanner_client.py
+  kind: quality
+  cwe: null
+  type: Q08
+  title: Reenvío del último evento ya entregado
+  original: _write_queue(events[len(delivered):])
+  mutated: _write_queue(events[len(delivered) - 1:])
+  control: false
+  expected_static: false
+- id: F20
+  file: scanner_booking.py
+  kind: quality
+  cwe: null
+  type: Q01
+  title: No se puede sacar la última unidad (off-by-one)
+  original: 'if current_stock < quantity:'
+  mutated: 'if current_stock <= quantity:'
+  control: false
+  expected_static: false

@@ -1,4 +1,4 @@
-"""Agrega results/runs/* en results/index.json y results/viewer/data.js.
+"""Agrega viewer/results/runs/* en viewer/results/index.json, que importa el visor (viewer/).
 
 Uso:
     python scripts/build_results.py [--labeling-sheet]
@@ -14,7 +14,6 @@ import csv
 import json
 import random
 from collections import Counter
-from pathlib import Path
 
 from common import PROJECTS_DIR, RESULTS, RUNS, load_projects, now_iso
 
@@ -176,68 +175,6 @@ def labeling_sheet(clusters_by_key: dict, findings_index: dict) -> None:
 
 
 # ---------------------------------------------------------------- main
-TEXT_EXT = {".py", ".pyi", ".js", ".mjs", ".ts", ".html", ".htm", ".css", ".json", ".toml", ".cfg", ".ini",
-            ".yml", ".yaml", ".txt", ".sh", ".sql", ".xml", ".svg"}
-DOC_PREFIX = ("CHANGELOG", "HISTORY", "SECURITY", "LICENSE")
-
-
-def collect_sources(runs: list[dict]) -> dict:
-    """Código auditado, para las vistas de código del visor.
-
-    {proyecto: {variante: {fichero: texto | None}}}. Incluye todos los ficheros de texto de la copia
-    auditada (meta.source_dir), excepto carpetas excluidas y documentación. Si la copia ya no existe,
-    solo los ficheros con hallazgos, leídos del clon en projects/<proyecto> (variante original).
-    """
-    from common import EXCLUDE_DIRS
-    out: dict = {}
-    for r in runs:
-        m = r["meta"]
-        files = out.setdefault(m["project"], {}).setdefault(m["variant"], {})
-        root = Path(m.get("source_dir") or "")
-        if str(root) and root.is_dir():
-            for fp in sorted(root.rglob("*")):
-                rel = fp.relative_to(root).as_posix()
-                if (not fp.is_file() or rel in files or fp.suffix.lower() not in TEXT_EXT
-                        or any(part in EXCLUDE_DIRS for part in fp.relative_to(root).parts)
-                        or fp.suffix.lower() == ".md" or fp.name.upper().startswith(DOC_PREFIX) and fp.suffix != ".py"
-                        or fp.stat().st_size > 400_000):
-                    continue
-                files[rel] = fp.read_text(encoding="utf-8", errors="replace")
-        for f in r["findings"]:
-            rel = f.get("file")
-            if not rel or rel in files:
-                continue
-            fb = PROJECTS_DIR / m["project"] / rel
-            files[rel] = fb.read_text(encoding="utf-8", errors="replace") if m["variant"] == "original" and fb.is_file() else None
-    return out
-
-
-def write_sources(viewer: Path, sources: dict) -> int:
-    """Como GitLab: sources.js solo lleva el índice de nombres; el texto de cada fichero va en su
-    propio viewer/src/<proyecto>/<variante>/<n>.js y el visor lo carga al abrirlo (funciona con file://)."""
-    import shutil
-    src_dir = viewer / "src"
-    if src_dir.exists():
-        shutil.rmtree(src_dir)
-    index, n = {}, 0
-    for proj, variants in sources.items():
-        for variant, files in variants.items():
-            d = src_dir / proj / variant
-            d.mkdir(parents=True, exist_ok=True)
-            idx = index.setdefault(proj, {}).setdefault(variant, {})
-            for i, (rel, text) in enumerate(sorted(files.items())):
-                if text is None:
-                    idx[rel] = None
-                    continue
-                path = f"src/{proj}/{variant}/{i}.js"
-                (viewer / path).write_text("window.__srcLoaded(" + json.dumps([proj, variant, rel, text], ensure_ascii=False) + ");\n",
-                                           encoding="utf-8")
-                idx[rel] = path
-                n += 1
-    (viewer / "sources.js").write_text("window.SOURCE_INDEX = " + json.dumps(index, ensure_ascii=False) + ";\n", encoding="utf-8")
-    return n
-
-
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--labeling-sheet", action="store_true")
@@ -286,13 +223,8 @@ def main() -> None:
     index = {"generated_at": now_iso(), "line_tolerance": LINE_TOL,
              "labels": labels, "projects": projects_out}
     (RESULTS / "index.json").write_text(json.dumps(index, indent=2, ensure_ascii=False), encoding="utf-8")
-    viewer = RESULTS / "viewer"
-    viewer.mkdir(exist_ok=True)
-    (viewer / "data.js").write_text("window.RESULTS = " + json.dumps(index, ensure_ascii=False) + ";\n",
-                                    encoding="utf-8")
-    n_src = write_sources(viewer, collect_sources(runs))
-    print(f"index.json + viewer/data.js: {len(runs)} ejecuciones, {len(projects_out)} proyectos; "
-          f"código: {n_src} ficheros (uno por fichero en viewer/src/)")
+    # El visor (viewer/) importa este index.json directamente, junto con el código de viewer/projects/.
+    print(f"index.json: {len(runs)} ejecuciones, {len(projects_out)} proyectos")
     if args.labeling_sheet:
         labeling_sheet(clusters_by_key, findings_index)
 

@@ -1,0 +1,15 @@
+/* Tarjeta del proyecto seleccionado. */
+.proj { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; }
+.proj h2 { margin: 0 0 8px; font-size: 18px; }
+.proj p { margin: 0 0 10px; max-width: 80ch; }
+.gh-desc { margin: 0; padding: 6px 12px; border-left: 3px solid var(--border); color: var(--text-2); font-style: italic; max-width: 80ch; }
+.proj-facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13px; align-content: start; border-left: 1px solid var(--border); padding-left: 20px; }
+.proj-facts .fact { display: contents; }
+.proj-facts dt { color: var(--text-2); }
+.proj-facts dd { margin: 0; overflow-wrap: anywhere; }
+.proj-facts a { color: inherit; }
+
+@media (max-width: 760px) {
+  .proj { grid-template-columns: 1fr; }
+  .proj-facts { border-left: 0; padding-left: 0; }
+}

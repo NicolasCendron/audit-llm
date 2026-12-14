@@ -1,0 +1,43 @@
+{
+  "run_id": "lan-file-transfer__skill__seeded__r1",
+  "rep": 1,
+  "project": "lan-file-transfer",
+  "approach": "skill",
+  "variant": "seeded",
+  "started_at": "2026-12-14T00:40:21+00:00",
+  "finished_at": "2026-12-14T00:44:38+00:00",
+  "wall_time_s": 256.5,
+  "cost_usd": 1.9028026999999996,
+  "tokens_in": 519690,
+  "tokens_out": 38880,
+  "num_turns": 6,
+  "model": "claude-opus-5-5",
+  "permission_denials": 0,
+  "project_commit": "4865e2b52a5517d9060992a81d7d31dd3e2e9069",
+  "source_dir": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\lan-file-transfer_v2",
+  "loc": 2892,
+  "isolation": {
+    "cwd": "sandbox vacío en %TEMP%/auditllm_run",
+    "flags": [
+      "--restricted",
+      "--strict-mcp-config",
+      "--permission-prompts none",
+      "--settings {autoMemoryEnabled:false}",
+      "--agents <.claude/agents>",
+      "--tools Read,Grep,Glob,Write,Agent",
+      "--allowedTools Read,Grep,Glob,Write,Agent",
+      "--disallowedTools WebFetch,WebSearch",
+      "--add-dir %TEMP%/auditllm_ws"
+    ],
+    "workspace": "solo la variante auditada (auditllm_ws vaciado antes)"
+  },
+  "skill_summary": {
+    "n_raw_security": 13,
+    "n_raw_quality": 13,
+    "n_after_dedup": 20,
+    "n_confirmed": 20,
+    "n_rejected": 0
+  },
+  "notes": "ORIGEN y WS son la misma carpeta (copia ya preparada); en el paso 1 solo se comprobó que había 11 ficheros .py en WS. No había acceso a reloj del sistema: T0 se tomó del identificador de la ejecución (20261214-014021) y T1/wall_time_s son estimaciones a partir de la duración de los agentes. Duplicados absorbidos: F14 en F06, F09 en F15, F17 en F07, F10 en F20, F24 en F05, F21 en F02. F21 (create_app, api.py:397-1365, rango muy amplio) solapaba también con F25 y F26; se aplicó la regla por parejas con el hallazgo de mayor severidad (F02), y F25 y F26 se conservan porque no solapan con F02. Las dos respuestas de los auditores fueron JSON válido.",
+  "n_findings": 20
+}

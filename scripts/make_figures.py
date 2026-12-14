@@ -4,7 +4,7 @@ Uso:
     python scripts/make_figures.py
 
 Salida: results/figures/<proyecto>/*.png, results/figures/global/*.png y
-results/figures/manifest.js (lo usa el visor). Cada figura se genera solo si hay
+results/figures/manifest.json (orden de las figuras; el visor importa los PNG directamente). Cada figura se genera solo si hay
 datos para ella (p. ej. la de sembrado necesita ejecuciones "seeded").
 """
 from __future__ import annotations
@@ -356,8 +356,8 @@ def main():
     for fn in (fig_global_seguridad, fig_global_sembrado, fig_global_precision, fig_global_tiempo_coste):
         fn(index["projects"], FIG / "global", made)
     manifest["global"] = made
-    (FIG / "manifest.js").write_text("window.FIGURES = " + json.dumps(manifest, ensure_ascii=False) + ";\n", encoding="utf-8")
-    print("manifest.js OK")
+    (FIG / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("manifest.json OK")
 
 
 if __name__ == "__main__":

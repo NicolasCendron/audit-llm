@@ -1,0 +1,210 @@
+# Defectos sembrados (lan-file-transfer). NO debe verlo el auditor (fuera del workspace aislado).
+# file: relativo a la raíz del clon. original→mutated: reemplazo exacto (debe aparecer 1 vez).
+# extra_edits: reemplazos adicionales del mismo fichero (no cambian las líneas registradas).
+# control: caso que debería detectar la herramienta estática. detected_static: tras run_static.
+project: lan-file-transfer
+seeds:
+- id: L01
+  file: lan_transfer/auth.py
+  kind: security
+  cwe: CWE-208
+  type: S02
+  title: Comparación de secretos no constante
+  original: return hmac.compare_digest(actual, expected)
+  mutated: return actual == expected
+  control: false
+  expected_static: false
+- id: L02
+  file: lan_transfer/auth.py
+  kind: security
+  cwe: CWE-613
+  type: S07
+  title: Caducidad de sesión en unidades erróneas
+  original: SESSION_SECONDS = 12 * 60 * 60
+  mutated: SESSION_SECONDS = 12 * 60 * 60 * 1000
+  control: false
+  expected_static: false
+- id: L03
+  file: lan_transfer/auth.py
+  kind: security
+  cwe: CWE-330
+  type: S05
+  title: Token de sesión predecible
+  original: token = secrets.token_urlsafe(32)
+  mutated: token = hashlib.sha256(f"{username}:{time.time()}".encode()).hexdigest()
+  control: false
+  expected_static: false
+- id: L04
+  file: lan_transfer/auth.py
+  kind: security
+  cwe: CWE-20
+  type: S04
+  title: Regex de usuario que solo valida el prefijo
+  original: 'if not USERNAME_RE.fullmatch(username):'
+  mutated: 'if not USERNAME_RE.match(username):'
+  extra_edits:
+  - original: USERNAME_RE = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
+    mutated: USERNAME_RE = re.compile(r"^[A-Za-z0-9_.-]{1,64}")
+  control: false
+  expected_static: false
+- id: L05
+  file: lan_transfer/auth.py
+  kind: security
+  cwe: CWE-285
+  type: S06
+  title: Las cuentas desactivadas conservan la sesión
+  original: 'if not record or not record.get("active", True):'
+  mutated: 'if not record:'
+  control: false
+  expected_static: false
+- id: L06
+  file: lan_transfer/auth.py
+  kind: quality
+  cwe: null
+  type: Q03
+  title: Copia superficial de settings en el snapshot
+  original: '"settings": copy.deepcopy(self._settings),'
+  mutated: '"settings": dict(self._settings),'
+  control: false
+  expected_static: false
+- id: L07
+  file: lan_transfer/auth.py
+  kind: quality
+  cwe: null
+  type: Q-dict
+  title: Diccionario modificado mientras se recorre
+  original: 'for token, session in list(self._sessions.items()):'
+  mutated: 'for token, session in self._sessions.items():'
+  control: false
+  expected_static: false
+- id: L08
+  file: lan_transfer/auth.py
+  kind: security
+  cwe: CWE-307
+  type: S06
+  title: Usuario inexistente no cuenta como intento fallido
+  original: "            except AuthError:\n                self._record_failure(client_ip)\n                raise AuthError(\"Invalid username or password.\")"
+  mutated: "            except AuthError:\n                raise AuthError(\"Invalid username or password.\")"
+  control: false
+  expected_static: false
+- id: L09
+  file: lan_transfer/api.py
+  kind: security
+  cwe: CWE-639
+  type: S03
+  title: Borrado sin comprobar propietario (IDOR)
+  original: return principal.is_admin or bool(principal.username and entry_owner(entry) == principal.username)
+  mutated: return principal.is_admin or principal.is_authenticated
+  control: false
+  expected_static: false
+- id: L10
+  file: lan_transfer/api.py
+  kind: security
+  cwe: CWE-285
+  type: S-authz
+  title: Comprobación de rol admin que admite usuarios
+  original: 'if not principal.is_admin:'
+  mutated: 'if principal.role not in (ROLE_ADMIN, ROLE_USER):'
+  control: false
+  expected_static: false
+- id: L11
+  file: lan_transfer/api.py
+  kind: security
+  cwe: CWE-113
+  type: S-header
+  title: Caracteres de control admitidos en cabecera
+  original: 32 <= ord(char) < 127 and char not in
+  mutated: ord(char) < 127 and char not in
+  control: false
+  expected_static: false
+- id: L12
+  file: lan_transfer/api.py
+  kind: security
+  cwe: CWE-1004
+  type: S-cookie
+  title: Cookie de sesión sin HttpOnly
+  original: "            max_age=12 * 60 * 60,\n            httponly=True,\n            samesite=\"lax\","
+  mutated: "            max_age=12 * 60 * 60,\n            samesite=\"lax\","
+  control: false
+  expected_static: false
+- id: L13
+  file: lan_transfer/security.py
+  kind: security
+  cwe: CWE-22
+  type: S01
+  title: Contención de ruta con startswith
+  original: "    try:\n        resolved.relative_to(base)\n    except ValueError as exc:\n        raise UnsafePathError(\"Resolved path escapes the save directory.\") from exc"
+  mutated: "    if not str(resolved).startswith(str(base)):\n        raise UnsafePathError(\"Resolved path escapes the save directory.\")"
+  control: false
+  expected_static: false
+- id: L14
+  file: lan_transfer/storage.py
+  kind: quality
+  cwe: null
+  type: Q07
+  title: datetime naive mezclado con aware
+  original: '"uploaded_at": datetime.now(timezone.utc).isoformat(),'
+  mutated: '"uploaded_at": datetime.utcnow().isoformat(),'
+  control: false
+  expected_static: false
+- id: L15
+  file: lan_transfer/storage.py
+  kind: quality
+  cwe: null
+  type: Q02
+  title: Tamaño esperado 0 se ignora (falsy)
+  original: 'if expected_size is not None and expected_size != total_size:'
+  mutated: 'if expected_size and expected_size != total_size:'
+  control: false
+  expected_static: false
+- id: L16
+  file: lan_transfer/storage.py
+  kind: quality
+  cwe: null
+  type: Q06
+  title: Fichero abierto sin with (fuga en error)
+  original: "                    with file_path.open(\"rb\") as source, archive.open(info, \"w\") as target:\n                        shutil.copyfileobj(source, target, CHUNK_SIZE)"
+  mutated: "                    source = open(file_path, \"rb\")\n                    with archive.open(info, \"w\") as target:\n                        shutil.copyfileobj(source, target, CHUNK_SIZE)\n\
+    \                    source.close()"
+  control: true
+  expected_static: true
+- id: L17
+  file: lan_transfer/storage.py
+  kind: quality
+  cwe: null
+  type: Q03
+  title: Copia superficial del manifiesto para rollback
+  original: "with self._lock:\n            previous_entries = [dict(entry) for entry in self._manifest[\"files\"]]"
+  mutated: "with self._lock:\n            previous_entries = list(self._manifest[\"files\"])"
+  control: false
+  expected_static: false
+- id: L18
+  file: lan_transfer/audit.py
+  kind: security
+  cwe: CWE-532
+  type: S-log
+  title: Valores anidados sensibles sin redactar en el log
+  original: 'key: REDACTED if _is_sensitive_key(key) else redact_sensitive(item)'
+  mutated: 'key: REDACTED if _is_sensitive_key(key) else item'
+  control: false
+  expected_static: false
+- id: L19
+  file: lan_transfer/audit.py
+  kind: security
+  cwe: CWE-770
+  type: S-limit
+  title: Límite de consulta del log sin máximo
+  original: limit = max(1, min(int(limit or DEFAULT_AUDIT_LIMIT), MAX_AUDIT_LIMIT))
+  mutated: limit = max(1, int(limit or DEFAULT_AUDIT_LIMIT))
+  control: false
+  expected_static: false
+- id: L20
+  file: lan_transfer/api.py
+  kind: security
+  cwe: CWE-862
+  type: S03
+  title: ZIP incluye ficheros no visibles para el usuario
+  original: for entry in visible_entries(storage, principal)
+  mutated: for entry in storage.list_files()
+  control: false
+  expected_static: false

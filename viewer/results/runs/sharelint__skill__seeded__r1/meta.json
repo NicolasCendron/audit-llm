@@ -1,0 +1,43 @@
+{
+  "run_id": "sharelint__skill__seeded__r1",
+  "rep": 1,
+  "project": "sharelint",
+  "approach": "skill",
+  "variant": "seeded",
+  "started_at": "2026-12-14T00:44:38+00:00",
+  "finished_at": "2026-12-14T00:49:40+00:00",
+  "wall_time_s": 302.03,
+  "cost_usd": 2.1416523000000005,
+  "tokens_in": 1285384,
+  "tokens_out": 41628,
+  "num_turns": 7,
+  "model": "claude-opus-5-5",
+  "permission_denials": 0,
+  "project_commit": "c456266f3688ace6d9579b1ffa2da0b5c44f8431",
+  "source_dir": "C:\\Users\\Nicolas\\AppData\\Local\\Temp\\auditllm_src\\sharelint_v2",
+  "loc": 7190,
+  "isolation": {
+    "cwd": "sandbox vacío en %TEMP%/auditllm_run",
+    "flags": [
+      "--restricted",
+      "--strict-mcp-config",
+      "--permission-prompts none",
+      "--settings {autoMemoryEnabled:false}",
+      "--agents <.claude/agents>",
+      "--tools Read,Grep,Glob,Write,Agent",
+      "--allowedTools Read,Grep,Glob,Write,Agent",
+      "--disallowedTools WebFetch,WebSearch",
+      "--add-dir %TEMP%/auditllm_ws"
+    ],
+    "workspace": "solo la variante auditada (auditllm_ws vaciado antes)"
+  },
+  "skill_summary": {
+    "n_raw_security": 5,
+    "n_raw_quality": 15,
+    "n_after_dedup": 16,
+    "n_confirmed": 14,
+    "n_rejected": 2
+  },
+  "notes": "Paso 1: WS ya estaba preparada; solo se comprobó que contiene 34 ficheros .py y ninguna carpeta ni documento excluido. La sesión no tenía shell para leer el reloj: T0 se toma del sello del directorio de la ejecución (20261214-014438) y T1/wall_time_s se estiman a partir de la duración de los agentes. Deduplicación (margen de 3 líneas): F01 absorbe F08 y F09 (archive.py 39-58; F08 es un defecto distinto, la detección de symlinks en _is_symlink, pero cumple la regla de solape); F03 absorbe F13; F15 absorbe F04. Los hallazgos absorbidos se incluyen con verdict 'rejected' y no se cuentan en n_confirmed/n_rejected; esos contadores se refieren a los 16 que quedan tras la deduplicación.",
+  "n_findings": 20
+}
