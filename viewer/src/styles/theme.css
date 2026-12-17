@@ -1,4 +1,5 @@
-/* Paleta y tokens. Claro por defecto; oscuro según el sistema o forzado con data-theme. */
+/* Paleta y tokens. src/lib/theme.ts pone data-theme (oscuro por defecto, guardado en localStorage);
+   sin data-theme (antes de que cargue el JS) se sigue al sistema. */
 :root {
   color-scheme: light;
   --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ee; --border: #e2e2de;

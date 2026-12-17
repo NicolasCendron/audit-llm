@@ -8,8 +8,10 @@
  *                            · seeded   = original + mutaciones de projects/seeds/<p>.yaml (si existe)
  *   virtual:audit/src/<n>  → texto de un fichero (se carga al abrirlo)
  *   virtual:audit/figures  → PNG de results/figures/ ({proyecto | "global": [{name, url}]})
+ *   virtual:audit/seeds    → {proyecto: {id: {original, mutated}}} de projects/seeds/<p>.yaml (diff en «Defectos sembrados»)
+ *   virtual:audit/slides   → presentation/slides/ (PNG + notas, de `npm run deck:slides`) y el .pptx
  *
- * En `npm run dev`, un cambio en results/, projects/projects.yaml o projects/seeds/ invalida
+ * En `npm run dev`, un cambio en results/, presentation/, projects/projects.yaml o projects/seeds/ invalida
  * los módulos y recarga la página. En `npm run build`, vite-plugin-singlefile lo incrusta todo.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -33,11 +35,15 @@ interface ProjectDef {
   name: string;
   scope: string[];
 }
-interface SeedDef {
-  id: string;
-  file: string;
+interface Edit {
   original: string;
   mutated: string;
+}
+interface SeedDef extends Edit {
+  id: string;
+  file: string;
+  /** Reemplazos adicionales en el mismo fichero (como en scripts/seed.py). */
+  extra_edits?: Edit[];
 }
 
 const posix = (p: string) => p.split(sep).join("/");
@@ -85,9 +91,10 @@ function scopeFiles(root: string, scope: string[]): string[] {
 
 type Catalog = { index: Record<string, Record<string, Record<string, number>>>; texts: string[] };
 
-export function auditData(opts: { results: string; projects: string }): Plugin {
+export function auditData(opts: { results: string; projects: string; presentation: string }): Plugin {
   const results = resolve(opts.results);
   const projects = resolve(opts.projects);
+  const presentation = resolve(opts.presentation);
   const seedsDir = join(projects, "seeds");
   let catalog: Catalog | null = null;
   let server: ViteDevServer | undefined;
@@ -110,15 +117,17 @@ export function auditData(opts: { results: string; projects: string }): Plugin {
       if (existsSync(seedFile)) {
         const seeded = { ...original };
         const seeds = ((parseYaml(readFileSync(seedFile, "utf-8")) as { seeds?: SeedDef[] })?.seeds) ?? [];
-        for (const s of seeds) {
-          const text = seeded[s.file];
-          const n = text === undefined ? 0 : text.split(s.original).length - 1;
-          if (n !== 1) {
-            warn(`${p.name} ${s.id}: "original" aparece ${n} veces en ${s.file}; no se aplica`);
-            continue;
+        // Mismo orden que scripts/seed.py: cada semilla y luego sus extra_edits.
+        for (const s of seeds)
+          for (const [i, e] of [s, ...(s.extra_edits ?? [])].entries()) {
+            const text = seeded[s.file];
+            const n = text === undefined ? 0 : text.split(e.original).length - 1;
+            if (n !== 1) {
+              warn(`${p.name} ${s.id}${i ? ` (extra_edit ${i})` : ""}: "original" aparece ${n} veces en ${s.file}; no se aplica`);
+              continue;
+            }
+            seeded[s.file] = text.replace(e.original, () => e.mutated);
           }
-          seeded[s.file] = text.replace(s.original, () => s.mutated);
-        }
         variants.seeded = seeded;
       }
 
@@ -155,6 +164,22 @@ export function auditData(opts: { results: string; projects: string }): Plugin {
       return `${JSON.stringify(g)}: [${items.join(", ")}]`;
     });
     return `${imports.join("\n")}\nexport default { ${body.join(",\n")} };\n`;
+  }
+
+  function slidesModule(): string {
+    const dir = join(presentation, "slides");
+    const list = readJson<{ n: number; file: string; title: string; notes: string }[]>(join(dir, "slides.json"), []);
+    const pptx = join(presentation, "audit-llm.pptx");
+    const imports: string[] = [];
+    const items = list
+      .filter((s) => existsSync(join(dir, s.file)))
+      .map((s, i) => {
+        imports.push(`import s${i} from ${JSON.stringify(posix(join(dir, s.file)))};`);
+        return `{ n: ${s.n}, title: ${JSON.stringify(s.title)}, notes: ${JSON.stringify(s.notes)}, url: s${i} }`;
+      });
+    // ?url: Vite lo trata como asset (en build, vite-plugin-singlefile lo incrusta como data:).
+    if (existsSync(pptx)) imports.push(`import pptx from ${JSON.stringify(posix(pptx) + "?url")};`);
+    return `${imports.join("\n")}\nexport default { pptx: ${existsSync(pptx) ? "pptx" : "null"}, slides: [${items.join(",\n")}] };\n`;
   }
 
   function invalidate() {
@@ -195,13 +220,30 @@ export function auditData(opts: { results: string; projects: string }): Plugin {
         return `export default ${JSON.stringify(text ?? null)};`;
       }
       if (what === "figures") return figuresModule();
+      if (what === "slides") return slidesModule();
+      if (what === "seeds") {
+        const out: Record<string, Record<string, Edit>> = {};
+        if (existsSync(seedsDir))
+          for (const f of readdirSync(seedsDir).filter((x) => x.endsWith(".yaml"))) {
+            const doc = parseYaml(readFileSync(join(seedsDir, f), "utf-8")) as { project?: string; seeds?: SeedDef[] };
+            const name = doc?.project ?? f.replace(/\.yaml$/, "");
+            for (const s of doc?.seeds ?? []) (out[name] ??= {})[s.id] = { original: s.original, mutated: s.mutated };
+          }
+        return `export default ${JSON.stringify(out)};`;
+      }
     },
     configureServer(dev) {
       server = dev;
-      dev.watcher.add([results, join(projects, "projects.yaml"), seedsDir]);
+      dev.watcher.add([results, presentation, join(projects, "projects.yaml"), seedsDir]);
       const onFs = (file: string) => {
         const f = resolve(file);
-        if (f.startsWith(results + sep) || f.startsWith(seedsDir + sep) || f === join(projects, "projects.yaml")) invalidate();
+        if (
+          f.startsWith(results + sep) ||
+          f.startsWith(join(presentation, "slides") + sep) ||
+          f.startsWith(seedsDir + sep) ||
+          f === join(projects, "projects.yaml")
+        )
+          invalidate();
       };
       dev.watcher.on("change", onFs);
       dev.watcher.on("add", onFs);

@@ -1,0 +1,26 @@
+/* Defectos sembrados: filas desplegables con el diff y los hallazgos que los detectan. */
+table.seeds tr.seed-row { cursor: pointer; }
+table.seeds tr.seed-row:hover td { background: var(--surface-2); }
+table.seeds tr.seed-row.open td { background: var(--surface-2); border-bottom-color: transparent; }
+table.seeds .caret { display: inline-block; width: 14px; color: var(--text-2); }
+table.seeds tr.seed-detail > td { background: var(--surface-2); padding: 0 12px 14px 34px; }
+
+.linkish { border: 0; background: none; padding: 0; color: var(--text); text-decoration: underline; font-size: inherit; }
+
+.seed-box { display: flex; flex-direction: column; gap: 10px; }
+.seed-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12.5px; }
+.seed-head button { font-size: 12.5px; padding: 3px 10px; }
+
+.seed-diff { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.seed-diff table.code td { border-bottom: 0; padding-top: 0; padding-bottom: 0; }
+.seed-diff table.code td.ln { min-width: 40px; position: static; }
+.seed-diff table.code td.sg { width: 1%; padding: 0 4px; color: var(--text-2); user-select: none; }
+.seed-diff tr.del td { background: color-mix(in srgb, var(--bad) 14%, var(--surface)); }
+.seed-diff tr.add td { background: color-mix(in srgb, var(--good) 14%, var(--surface)); }
+.seed-diff tr.del td.sg { color: var(--bad); font-weight: 700; }
+.seed-diff tr.add td.sg { color: var(--good); font-weight: 700; }
+
+.seed-finds { display: flex; flex-direction: column; gap: 8px; }
+.seed-finds .cmt { position: static; margin: 0; max-width: none; }
+.seed-miss { padding: 7px 12px; border: 1px solid var(--border); border-left: 4px solid; border-radius: 8px; background: var(--surface); font-size: 13px; color: var(--text-2); }
+.seed-miss b { color: var(--text); }

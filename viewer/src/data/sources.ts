@@ -1,6 +1,7 @@
 import { useEffect, useSyncExternalStore } from "react";
+import rawSeeds from "virtual:audit/seeds";
 import rawSources from "virtual:audit/sources";
-import type { SourceIndex } from "../types";
+import type { SeedEdit, SourceIndex } from "../types";
 
 /*
  * Código auditado bajo demanda: el índice (virtual:audit/sources) trae solo los nombres; el texto
@@ -53,3 +54,7 @@ export function useSource(p: string, v: string, f: string): string | null | unde
   useEffect(() => request(p, v, f), [p, v, f]);
   return text;
 }
+
+/** Fragmento original → sembrado de un defecto (projects/seeds/<p>.yaml), o null si no está. */
+export const seedEdit = (p: string, id: string): SeedEdit | null =>
+  (rawSeeds as Record<string, Record<string, SeedEdit>>)[p]?.[id] ?? null;

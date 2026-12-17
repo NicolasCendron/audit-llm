@@ -1,7 +1,7 @@
 # Visor de resultados (React + TypeScript + Vite)
 
 Aplicación web para explorar el experimento *Estático (reglas) vs IA (Skill)*: un proyecto por vista,
-con las pestañas Resumen, Hallazgos, Comparar, Código (PR), Defectos sembrados, Figuras y Metodología.
+con las pestañas Resumen, Hallazgos, Comparar, Código (PR), Defectos sembrados, Figuras, Metodología y Presentación (visor del .pptx con notas del orador).
 
 El proyecto web **contiene** los datos del experimento y los lee en su sitio, sin copias:
 

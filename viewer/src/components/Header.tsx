@@ -1,6 +1,7 @@
 import { D } from "../data/results";
 import { APPROACH, TABS, VARIANTS } from "../lib/constants";
 import { fmt, shortSha } from "../lib/format";
+import { toggleTheme } from "../lib/theme";
 import { useViewer } from "../state/ViewerState";
 import { ExtLink } from "./ui";
 
@@ -62,13 +63,8 @@ function VariantSwitch() {
 }
 
 function ThemeToggle() {
-  const toggle = () => {
-    const root = document.documentElement;
-    const cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    root.dataset.theme = cur === "dark" ? "light" : "dark";
-  };
   return (
-    <button onClick={toggle} title="Cambiar tema" aria-label="Cambiar tema">
+    <button onClick={toggleTheme} title="Cambiar tema" aria-label="Cambiar tema">
       ◐
     </button>
   );

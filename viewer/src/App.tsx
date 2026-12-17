@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import { Header, TabBar } from "./components/Header";
 import { Empty } from "./components/ui";
 import { D } from "./data/results";
-import { VARIANT_TABS, VLABEL, type TabId } from "./lib/constants";
+import { GLOBAL_TABS, VARIANT_TABS, VLABEL, type TabId } from "./lib/constants";
 import { ReviewProvider } from "./state/Review";
 import { useViewer, ViewerProvider } from "./state/ViewerState";
 import { CodigoTab } from "./tabs/codigo/CodigoTab";
@@ -10,6 +10,7 @@ import { CompararTab } from "./tabs/comparar/CompararTab";
 import { FigurasTab } from "./tabs/figuras/FigurasTab";
 import { HallazgosTab } from "./tabs/hallazgos/HallazgosTab";
 import { MetodologiaTab } from "./tabs/metodologia/MetodologiaTab";
+import { PresentacionTab } from "./tabs/presentacion/PresentacionTab";
 import { ResumenTab } from "./tabs/resumen/ResumenTab";
 import { SembradoTab } from "./tabs/sembrado/SembradoTab";
 
@@ -21,6 +22,7 @@ const TAB_VIEWS: Record<TabId, ComponentType> = {
   sembrado: SembradoTab,
   figuras: FigurasTab,
   metodologia: MetodologiaTab,
+  presentacion: PresentacionTab,
 };
 
 export function App() {
@@ -46,12 +48,12 @@ export function App() {
 function TabContent() {
   const { state, project, runs } = useViewer();
   const View = TAB_VIEWS[state.tab];
-  // Metodología no depende del proyecto seleccionado.
-  if (state.tab !== "metodologia") {
+  // Metodología y Presentación no dependen del proyecto seleccionado.
+  if (!GLOBAL_TABS.includes(state.tab)) {
     if (!project.runs.length) return <Empty>Este proyecto aún no tiene auditorías.</Empty>;
     if (!runs.length && VARIANT_TABS.includes(state.tab))
       return <Empty>{`Aún no hay auditorías «${VLABEL[state.variant].toLowerCase()}» para este proyecto.`}</Empty>;
   }
   // La clave reinicia el estado local de la pestaña al cambiar de proyecto o variante.
-  return <View key={`${state.project}/${state.variant}`} />;
+  return GLOBAL_TABS.includes(state.tab) ? <View /> : <View key={`${state.project}/${state.variant}`} />;
 }

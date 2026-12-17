@@ -36,8 +36,8 @@ scripts/                       seed.py, run_static.py, run_skill.py, build_resul
 viewer/                        visor web (React + Vite); contiene también los datos:
   projects/                      clones auditados (gitignored), projects.yaml y seeds/ (defectos sembrados)
   results/                       runs/, skill_out/, labels/, figures/, index.json, seed_review.json
+  presentation/                  build_deck.cjs → audit-llm.pptx; slides/ = PNG + notas para la pestaña «Presentación»
   dist/index.html                visor compilado, autocontenido (se abre con doble clic)
-presentation/                  build_deck.js → audit-llm.pptx
 ```
 
 ## Cómo reproducirlo
@@ -56,8 +56,10 @@ python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
 
 .venv/Scripts/python scripts/build_results.py [--labeling-sheet]     # viewer/results/index.json
 .venv/Scripts/python scripts/make_figures.py
-cd viewer && npm install && npm run build                            # viewer/dist/index.html
-cd presentation && npm install && npm run build                      # presentation/audit-llm.pptx
+cd viewer && npm install
+npm run deck                                                         # viewer/presentation/audit-llm.pptx
+npm run deck:slides                                                  # PNG + notas (requiere PowerPoint)
+npm run build                                                        # viewer/dist/index.html (incluye la presentación)
 ```
 
 ### Aislamiento del auditor

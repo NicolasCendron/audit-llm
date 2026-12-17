@@ -1,13 +1,14 @@
-// Genera presentation/audit-llm.pptx a partir de viewer/results/index.json (datos reales del experimento).
-//   cd presentation && npm.cmd install && node build_deck.js
+// Genera viewer/presentation/audit-llm.pptx a partir de viewer/results/index.json (datos reales del experimento).
+//   cd viewer && npm.cmd run deck        (pptx)
+//   cd viewer && npm.cmd run deck:slides (PNG + notas para la pestaña «Presentación»; requiere PowerPoint)
 // Ningún número del deck está escrito a mano: todos salen de index.json (excepto los fragmentos de código
 // de ejemplo, copiados de viewer/projects/seeds/*.yaml).
 const fs = require("fs");
 const path = require("path");
 const pptxgen = require("pptxgenjs");
 
-const ROOT = path.resolve(__dirname, "..");
-const INDEX = JSON.parse(fs.readFileSync(path.join(ROOT, "viewer/results/index.json"), "utf-8"));
+const VIEWER = path.resolve(__dirname, "..");
+const INDEX = JSON.parse(fs.readFileSync(path.join(VIEWER, "results/index.json"), "utf-8"));
 const OUT = process.env.OUT || path.join(__dirname, "audit-llm.pptx");
 
 // ------------------------------------------------------------------ datos
@@ -422,7 +423,7 @@ pres.addSection({ title: "Cierre" });
 
 (async () => {
   await pres.writeFile({ fileName: OUT });
-  const { applyTheme } = require("./apply_theme.js");
+  const { applyTheme } = require("./apply_theme.cjs");
   if (!process.env.NO_THEME) await applyTheme(OUT, THEME);
   console.log("OK ->", OUT);
 })();

@@ -12,8 +12,12 @@ export default defineConfig({
   publicDir: false,
   plugins: [
     react(),
-    // Datos del experimento leídos en su sitio (sin copias): results/ y projects/ viven dentro de viewer/.
-    auditData({ results: resolve(HERE, "results"), projects: resolve(HERE, "projects") }),
+    // Datos del experimento leídos en su sitio (sin copias): results/, projects/ y presentation/ viven dentro de viewer/.
+    auditData({
+      results: resolve(HERE, "results"),
+      projects: resolve(HERE, "projects"),
+      presentation: resolve(HERE, "presentation"),
+    }),
     viteSingleFile(),
   ],
   server: {

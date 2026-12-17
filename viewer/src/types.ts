@@ -48,7 +48,14 @@ export interface RunMetrics {
   by_severity: Partial<Record<Severity, number>>;
   by_source: Record<string, number>;
   validator?: { raw: number; after_dedup: number; confirmed: number; rejected: number } | null;
-  seeded?: { recall: number | null; detected: Record<string, unknown> } | null;
+  seeded?: {
+    recall: number | null;
+    detected: Record<string, unknown>;
+    /** Ids de los hallazgos que detectan cada defecto. */
+    detected_by?: Record<string, string[]>;
+    /** Skill: defectos que encontraron los agentes pero no llegaron al informe final. */
+    lost_after_agents?: string[];
+  } | null;
   labels?: { precision: number | null } | null;
 }
 
@@ -65,8 +72,20 @@ export interface Seed {
   kind: string;
   cwe?: string | null;
   file: string;
+  /** Líneas del defecto en el fichero sembrado. */
   line_start: number;
+  line_end?: number;
+  /** Línea donde empieza el fragmento en el fichero original. */
+  orig_line?: number;
+  title?: string;
+  control?: boolean;
   expected_static?: boolean;
+}
+
+/** Fragmento exacto de un defecto sembrado (projects/seeds/<p>.yaml): original → mutated. */
+export interface SeedEdit {
+  original: string;
+  mutated: string;
 }
 
 export interface GitHubInfo {
@@ -112,6 +131,20 @@ export type SourceIndex = Record<string, Record<string, Record<string, () => Pro
 export interface Figure {
   name: string;
   url: string;
+}
+
+/** Una diapositiva exportada de presentation/audit-llm.pptx (npm run deck:slides). */
+export interface Slide {
+  n: number;
+  title: string;
+  notes: string;
+  url: string;
+}
+
+/** La presentación: diapositivas + el .pptx original para descargar (null si aún no se ha generado). */
+export interface Deck {
+  pptx: string | null;
+  slides: Slide[];
 }
 
 /** Un lado de una revisión de código: los hallazgos de una auditoría pintados con su color. */

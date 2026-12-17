@@ -17,3 +17,13 @@ declare module "virtual:audit/figures" {
   const figures: unknown;
   export default figures;
 }
+
+declare module "virtual:audit/slides" {
+  const slides: unknown;
+  export default slides;
+}
+
+declare module "virtual:audit/seeds" {
+  const seeds: unknown;
+  export default seeds;
+}

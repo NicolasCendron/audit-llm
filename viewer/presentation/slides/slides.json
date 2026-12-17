@@ -1,0 +1,86 @@
+[
+    {
+        "n":  1,
+        "file":  "slide-01.png",
+        "title":  "¿Encuentra la IA los defectos que las herramientas estáticas no ven?",
+        "notes":  "(30 s) Presentación. El trabajo compara dos formas de auditar código Python: herramientas de análisis estático clásicas y una arquitectura multiagente basada en un LLM. La pregunta central es si la IA encuentra defectos que las reglas no ven, y a qué coste."
+    },
+    {
+        "n":  2,
+        "file":  "slide-02.png",
+        "title":  "La IA ya escribe código: ¿puede también auditarlo?",
+        "notes":  "(1 min) Motivación. Las herramientas estáticas son la base de cualquier auditoría, pero solo ven lo que sus reglas describen. Los LLM prometen leer el código entendiendo la lógica, pero alucinan y tienen coste. Mi pregunta: ¿aporta una arquitectura multiagente cobertura real que las reglas no dan, y a qué precio?"
+    },
+    {
+        "n":  3,
+        "file":  "slide-03.png",
+        "title":  "Dos enfoques sobre la misma copia del código",
+        "notes":  "(1 min) Los dos enfoques. A la izquierda, la línea base: tres herramientas clásicas complementarias. A la derecha, la skill: una receta que Claude Code ejecuta paso a paso, con dos auditores especializados en paralelo y un validador que hace de abogado del diablo. Ambos auditan exactamente la misma copia del código y su salida se normaliza a un esquema común de hallazgo."
+    },
+    {
+        "n":  4,
+        "file":  "slide-04.png",
+        "title":  "La skill: una receta multiagente reproducible",
+        "notes":  "(1 min 15 s) La arquitectura. Paso 1: copia aislada. Paso 2: seguridad y calidad en paralelo, cada uno con un máximo de 15 hallazgos. Paso 3: se juntan y se eliminan duplicados por fichero y líneas. Paso 4: el validador relee el código de cada hallazgo y lo confirma o lo rechaza. Paso 5: informe JSON con todo, incluidos los rechazados, para poder medir el efecto del validador."
+    },
+    {
+        "n":  5,
+        "file":  "slide-05.png",
+        "title":  "Evitar que el modelo «se sepa la respuesta»",
+        "notes":  "(1 min 15 s) El gran riesgo de evaluar un LLM es la contaminación: que reconozca el proyecto o sus vulnerabilidades. Tres medidas: proyectos recientes y sin CVEs, defectos sembrados por mí en el momento del experimento, y un aislamiento técnico, no solo una instrucción. Lo comprobé con una prueba: el agente y sus subagentes reciben acceso denegado fuera de la carpeta auditada. Las ejecuciones originales del 11/12 usaron un aislamiento más débil; lo declaro en limitaciones."
+    },
+    {
+        "n":  6,
+        "file":  "slide-06.png",
+        "title":  "Tres proyectos Python reales, sin CVEs conocidos",
+        "notes":  "(45 s) Benchmark: tres proyectos open source en Python, creados en 2026, con pocas estrellas y sin CVEs. Tipologías distintas para que el resultado no dependa de un solo tipo de código. Cada uno fijado a un commit."
+    },
+    {
+        "n":  7,
+        "file":  "slide-07.png",
+        "title":  "Verdad de referencia: 60 defectos sembrados a mano",
+        "notes":  "(1 min 15 s) Sin CVEs no hay verdad conocida, así que la construyo: 60 defectos sembrados, 20 por proyecto, 41 de seguridad y 19 de calidad. Son mutaciones mínimas que parecen correctas: un IDOR al quitar la comprobación de propietario, un rango Unicode que se queda corto por uno. Incluí un caso de control por proyecto, un fichero abierto sin with, que Ruff debe detectar, para comprobar que la línea base funciona. Ojo: el emparejamiento por línea genera coincidencias casuales, así que cada emparejamiento se revisó."
+    },
+    {
+        "n":  8,
+        "file":  "slide-08.png",
+        "title":  "La IA detecta 60 % de los defectos; las reglas, 5 %",
+        "notes":  "(1 min 30 s) El resultado principal. De 60 defectos, las reglas solo encuentran 3: exactamente los tres controles que diseñé para ellas. La skill encuentra 36, un 60 %. Los agentes habían encontrado 39: 3 se perdieron entre la fusión de duplicados y el validador (lo vemos en dos diapositivas). Importante: el emparejamiento automático daba a las reglas 8 aciertos, pero 5 eran avisos preexistentes que caían cerca por casualidad; por eso revisé cada emparejamiento."
+    },
+    {
+        "n":  9,
+        "file":  "slide-09.png",
+        "title":  "La ventaja de la IA se mantiene en los tres proyectos",
+        "notes":  "(1 min) Por proyecto y categoría. En seguridad las reglas no encuentran nada en ningún proyecto; la IA va del 36 % en smart-drink-fridge, el más grande, al 79 % en lan-file-transfer. En calidad las reglas solo cazan el control. La cobertura de la IA baja con el tamaño del proyecto: con un máximo de 15 hallazgos por agente, en 12.000 líneas no le da para todo."
+    },
+    {
+        "n":  10,
+        "file":  "slide-10.png",
+        "title":  "Entre los agentes y el informe final se pierden 3 defectos",
+        "notes":  "(1 min 15 s) Qué pasa entre los agentes y el informe. El validador rechazó solo 3 de 59 hallazgos (otros 4 figuraban como rechazados pero eran duplicados absorbidos). Los agentes encontraron 3 defectos sembrados que no aparecen al final. Uno, H04, no lo quitó el validador sino la fusión de duplicados: estaba a 3 líneas de otro hallazgo y se absorbió. Los otros dos los rechazó el validador diciendo que estaban mitigados; al revisarlo, tiene parte de razón: son defensas en profundidad con otras comprobaciones alrededor. Conclusión: el validador razona bien, pero la regla de fusión hay que afinarla."
+    },
+    {
+        "n":  11,
+        "file":  "slide-11.png",
+        "title":  "Lo que la IA ve y las reglas no: inyección SQL",
+        "notes":  "(1 min) Un ejemplo concreto. El parámetro zeitraum de la URL acaba dentro de un f-string que se concatena a la consulta. Para las reglas es invisible: no hay execute con formato en la misma línea. La IA sigue el dato desde la petición hasta la consulta y explica cómo explotarlo. Ese razonamiento de flujo es justo lo que aporta."
+    },
+    {
+        "n":  12,
+        "file":  "slide-12.png",
+        "title":  "El precio: minutos y dólares frente a segundos y cero",
+        "notes":  "(1 min) El coste. Las reglas tardan segundos. La skill tarda entre 4 y 6 minutos por proyecto y un coste equivalente de $7,47 en total para los tres, unos $0,21 por defecto encontrado. Para una auditoría profesional es barato; para ejecutarlo en cada commit, no. Lo razonable es combinarlos: reglas en CI y la IA en auditorías periódicas."
+    },
+    {
+        "n":  13,
+        "file":  "slide-13.png",
+        "title":  "Limitaciones y amenazas a la validez",
+        "notes":  "(1 min) Limitaciones, con honestidad. Muestra pequeña y una sola ejecución; los defectos son artificiales; el emparejamiento se revisó pero conviene una segunda revisión; la precisión sobre hallazgos reales necesita el etiquetado a ciegas; y el aislamiento no fue idéntico en las dos tandas."
+    },
+    {
+        "n":  14,
+        "file":  "slide-14.png",
+        "title":  "Conclusiones",
+        "notes":  "(1 min) Tres mensajes. Uno: la IA multiagente encuentra muchos más defectos que las reglas, sobre todo de seguridad y de lógica. Dos: cada paso de la tubería hay que medirlo; la fusión de duplicados perdió un defecto real y el validador descartó dos parcialmente mitigados. Tres: no compiten, se complementan. Todo el experimento es reproducible desde el repositorio y hay un visor web con todos los hallazgos. Gracias, ¿preguntas?"
+    }
+]

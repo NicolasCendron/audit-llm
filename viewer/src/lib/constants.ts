@@ -8,11 +8,14 @@ export const TABS = [
   ["sembrado", "Defectos sembrados"],
   ["figuras", "Figuras"],
   ["metodologia", "Metodología"],
+  ["presentacion", "Presentación"],
 ] as const;
 export type TabId = (typeof TABS)[number][0];
 export const TAB_IDS: readonly string[] = TABS.map(([id]) => id);
 /** Pestañas que necesitan auditorías de la variante elegida. */
 export const VARIANT_TABS: readonly TabId[] = ["resumen", "hallazgos", "comparar", "codigo"];
+/** Pestañas que no dependen del proyecto ni de la variante. */
+export const GLOBAL_TABS: readonly TabId[] = ["metodologia", "presentacion"];
 
 export const SEVS: readonly Severity[] = ["critical", "high", "medium", "low", "info"];
 export const SEV_ES: Record<Severity, string> = { critical: "crítica", high: "alta", medium: "media", low: "baja", info: "info" };

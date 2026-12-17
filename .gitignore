@@ -5,3 +5,4 @@ viewer/projects/*
 .venv/
 __pycache__/
 node_modules/
+~$*

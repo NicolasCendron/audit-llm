@@ -1,0 +1,59 @@
+/* Visor de la presentación: diapositivas PNG (siempre claras) + notas del orador. */
+.deck { display: flex; flex-direction: column; gap: 12px; }
+
+.deck-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.deck-title { flex: 1 1 320px; min-width: 0; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.deck-count { color: var(--text-2); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.deck-bar button,
+.deck-download {
+  font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none;
+}
+.deck-bar button:hover:not(:disabled),
+.deck-download:hover { background: var(--surface-2); }
+.deck-bar button:disabled { opacity: 0.4; cursor: default; }
+.deck-bar button.active { border-color: var(--skill); color: var(--skill); }
+
+.deck-body { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: start; }
+
+.deck-thumbs {
+  display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 220px); overflow-y: auto; padding-right: 4px;
+}
+.deck-thumbs button {
+  position: relative; padding: 0; border: 2px solid transparent; border-radius: 5px; background: none; cursor: pointer;
+}
+.deck-thumbs button.active { border-color: var(--skill); }
+.deck-thumbs img { width: 100%; display: block; border-radius: 3px; border: 1px solid var(--border); aspect-ratio: 16 / 9; }
+.deck-thumbs span {
+  position: absolute; left: 4px; top: 3px; font-size: 10px; padding: 0 4px; border-radius: 3px;
+  background: rgba(0, 0, 0, 0.55); color: #fff;
+}
+
+.deck-main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; align-items: start; }
+.deck-body.no-notes .deck-main { grid-template-columns: minmax(0, 1fr); }
+
+.deck-stage { position: relative; cursor: pointer; user-select: none; }
+.deck-stage img {
+  width: 100%; display: block; aspect-ratio: 16 / 9; background: #fff;
+  border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+.deck-stage.full { background: #000; display: flex; align-items: center; justify-content: center; }
+.deck-stage.full img { width: auto; height: auto; max-width: 100vw; max-height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
+.deck-full-count { position: absolute; right: 16px; bottom: 12px; color: rgba(255, 255, 255, 0.6); font-size: 13px; }
+
+.deck-notes {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+  max-height: calc(100vh - 220px); overflow-y: auto; font-size: 14px; line-height: 1.5;
+}
+.deck-notes-head { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-2); margin-bottom: 6px; }
+.deck-notes p { margin: 0 0 8px; }
+.deck-notes .muted { color: var(--text-3); }
+
+@media (max-width: 1100px) {
+  .deck-main { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .deck-body { grid-template-columns: minmax(0, 1fr); }
+  .deck-thumbs { flex-direction: row; max-height: none; overflow-x: auto; }
+  .deck-thumbs button { flex: 0 0 120px; }
+}
